@@ -1,0 +1,231 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import Card from '../components/ui/Card.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { companyData } from '../data/company';
+---
+
+<Layout title="Hubungi Kami">
+  <section class="contact-hero bg-primary-light">
+    <Container size="md">
+      <div class="contact-hero__inner">
+        <h1 class="display-heading text-primary">Hubungi Kami</h1>
+        <p class="contact-hero__desc">
+          Punya pertanyaan lebih lanjut atau kendala dengan layanan kami? Tim FindFresh selalu siap sedia membantu Anda.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <section class="contact-section">
+    <Container size="lg">
+      <div class="contact-grid">
+        
+        <!-- Left: Info -->
+        <div class="contact-info">
+          
+          <Card class="info-card">
+            <div class="info-icon"><Icon name="mapPin" size={32} class="text-primary" /></div>
+            <div>
+              <h3>Alamat Outlet</h3>
+              <p class="text-neutral">{companyData.address}</p>
+              <p class="text-sm mt-1 text-primary">[Demo Placeholder Address]</p>
+            </div>
+          </Card>
+
+          <Card class="info-card">
+            <div class="info-icon"><Icon name="clock" size={32} class="text-primary" /></div>
+            <div>
+              <h3>Jam Operasional</h3>
+              <ul class="hours-list text-neutral">
+                <li><span>Senin - Jumat:</span> <strong>{companyData.hours.weekdays}</strong></li>
+                <li><span>Sabtu - Minggu:</span> <strong>{companyData.hours.weekends}</strong></li>
+              </ul>
+              <p class="text-sm mt-1 text-primary">[Demo Placeholder Hours]</p>
+            </div>
+          </Card>
+
+          <Card class="info-card">
+            <div class="info-icon"><Icon name="truck" size={32} class="text-primary" /></div>
+            <div>
+              <h3>Jangkauan Pickup</h3>
+              <p class="text-neutral">Gratis antar-jemput dalam radius <strong>3 km</strong> dari lokasi outlet kami.</p>
+            </div>
+          </Card>
+
+          <Card class="info-card">
+            <div class="info-icon"><Icon name="messageCircle" size={32} class="text-primary" /></div>
+            <div>
+              <h3>WhatsApp</h3>
+              <p class="text-neutral mb-3">{companyData.whatsapp.displayNumber}</p>
+              <Button variant="outline" size="sm" href={`https://wa.me/${companyData.whatsapp.number}`}>Chat Admin</Button>
+            </div>
+          </Card>
+
+          <Card class="info-card">
+            <div class="info-icon"><Icon name="instagram" size={32} class="text-primary" /></div>
+            <div>
+              <h3>Media Sosial</h3>
+              <p class="text-neutral mb-3">{companyData.social.instagram}</p>
+              <p class="text-sm text-primary">[Demo Social Media Placeholder]</p>
+            </div>
+          </Card>
+
+        </div>
+
+        <!-- Right: Map Placeholder -->
+        <div class="contact-map">
+          <div class="map-placeholder">
+            <div class="map-icon"><Icon name="mapPin" size={64} /></div>
+            <h3>Peta Lokasi Outlet</h3>
+            <p>[Google Maps Embed Placeholder]</p>
+            <p class="map-note">Peta interaktif akan ditampilkan di sini pada tahap produksi.</p>
+          </div>
+        </div>
+
+      </div>
+    </Container>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-neutral text-center">
+    <Container>
+      <h2 class="section-title">Sudah siap mencuci?</h2>
+      <p class="section-subtitle mb-6">Kembalikan kesegaran pakaian Anda dengan layanan premium kami.</p>
+      <Button variant="primary" size="lg" href="/booking">Booking Laundry</Button>
+    </Container>
+  </section>
+</Layout>
+
+<style>
+  /* Utilities */
+  .section { padding: var(--spacing-3xl) 0; }
+  .bg-neutral { background-color: var(--color-neutral-100); }
+  .bg-primary-light { background-color: var(--color-primary-50); }
+  .text-primary { color: var(--color-primary-600); }
+  .text-neutral { color: var(--color-neutral-600); }
+  .text-center { text-align: center; }
+  .text-sm { font-size: var(--font-size-sm); font-style: italic; }
+  .mt-1 { margin-top: var(--spacing-xs); }
+  .mb-3 { margin-bottom: 0.75rem; }
+  .mb-6 { margin-bottom: var(--spacing-lg); }
+  .section-title { margin-bottom: 0.75rem; }
+  .section-subtitle { font-size: var(--font-size-lg); color: var(--color-neutral-500); }
+
+  /* Hero */
+  .contact-hero {
+    padding: var(--spacing-3xl) 0 2.5rem;
+    text-align: center;
+  }
+  .contact-hero__desc {
+    font-size: var(--font-size-xl);
+    color: var(--color-neutral-600);
+    margin-top: var(--spacing-lg);
+  }
+
+  /* Contact Content */
+  .contact-section {
+    padding: var(--spacing-2xl) 0 5rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+
+  @media (min-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .info-card {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+  }
+
+  .info-icon {
+    font-size: 32px;
+    background-color: var(--color-primary-100);
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+  }
+
+  .info-card h3 {
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+  }
+
+  .hours-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .hours-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+  }
+
+  .hours-list strong {
+    color: var(--color-neutral-900);
+  }
+
+  /* Map Placeholder */
+  .contact-map {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-neutral-200);
+    min-height: 400px;
+  }
+
+  .map-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-neutral-100);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--color-neutral-500);
+    border: 2px dashed var(--color-neutral-300);
+  }
+
+  .map-icon {
+    font-size: 64px;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+  }
+
+  .map-placeholder h3 {
+    color: var(--color-neutral-700);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .map-note {
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-sm);
+  }
+</style>

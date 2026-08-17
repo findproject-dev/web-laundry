@@ -1,11 +1,1004 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
+import Icon from '../components/ui/Icon.astro';
+import Calculator from '../components/ui/Calculator.astro';
+import TestimonialCard from '../components/ui/TestimonialCard.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import { companyData } from '../data/company';
+import { services } from '../data/services';
+import { pricingList, formatCurrency } from '../data/pricing';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Getting specific services for Popular Services section
+const fullServices = pricingList.filter(p => p.serviceId === 'full-service' || p.serviceId === 'satuan').slice(0, 4);
+const selfServices = pricingList.filter(p => p.serviceId === 'self-service').slice(0, 2);
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Beranda">
+  <!-- 2. HERO SECTION -->
+  <section class="hero-full">
+    <div class="hero-full__bg">
+      <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?q=80&w=2000&auto=format&fit=crop" alt="Premium Laundromat" class="hero-full__bg-img" loading="eager" />
+      <div class="hero-full__overlay"></div>
+    </div>
+    <Container>
+      <div class="hero-full__content">
+        <Badge variant="secondary" class="hero-full__badge">#1 Laundry di Jakarta Selatan</Badge>
+        <h1 class="display-heading hero-full__title">Your Laundry,<br/> <span class="text-primary-light">Fresh & Effortless.</span></h1>
+        <p class="hero-full__description">
+          Dari Full Service yang terima beres, Self Service super cepat, hingga Pickup & Delivery. Temukan cara laundry yang paling pas untukmu.
+        </p>
+        <div class="hero-full__actions">
+          <Button variant="primary" size="lg" href={`https://wa.me/${companyData.whatsapp.number}`}>Booking Laundry</Button>
+          <Button variant="outline" size="lg" href="#services" class="btn-glass">Lihat Layanan</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 4. TRUST / VALUE STRIP -->
+  <section class="value-strip">
+    <Container>
+      <div class="values-bar">
+        <div class="value-item">
+          <span class="value-icon"><Icon name="droplet" size={24} /></span>
+          <span class="value-text">100% Bersih & Wangi</span>
+        </div>
+        <div class="value-item">
+          <span class="value-icon"><Icon name="tag" size={24} /></span>
+          <span class="value-text">Harga Transparan</span>
+        </div>
+        <div class="value-item">
+          <span class="value-icon"><Icon name="truck" size={24} /></span>
+          <span class="value-text">Gratis Jemput (3km)</span>
+        </div>
+        <div class="value-item">
+          <span class="value-icon"><Icon name="sparkles" size={24} /></span>
+          <span class="value-text">Layanan Profesional</span>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 3. QUICK SERVICE SELECTOR -->
+  <section id="services" class="section bg-neutral">
+    <Container>
+      <div class="section-header">
+        <h2 class="section-title">Pilih Cara Laundry Kamu</h2>
+        <p class="section-subtitle">Sesuaikan dengan waktu dan kebutuhan cucian harianmu.</p>
+      </div>
+      
+      <div class="service-selector">
+        <Card isHoverable={true} class="service-card service-card--full">
+          <div class="service-card__icon"><Icon name="shirt" size={40} class="text-primary" /></div>
+          <h3 class="service-card__title">FULL SERVICE</h3>
+          <p class="service-card__desc">"Serahkan semuanya kepada kami."</p>
+          <ul class="service-card__features">
+            <li><Icon name="check" size={20} class="text-secondary flex-shrink-0" /> <span>Cuci, kering, setrika rapi</span></li>
+            <li><Icon name="check" size={20} class="text-secondary flex-shrink-0" /> <span>Bisa layanan express 1 hari</span></li>
+            <li><Icon name="check" size={20} class="text-secondary flex-shrink-0" /> <span>Cocok untuk sibuk & ga mau ribet</span></li>
+          </ul>
+          <Button variant="primary" href="#popular" isFullWidth={true}>Lihat Detail</Button>
+        </Card>
+
+        <Card class="service-card">
+          <div class="service-card__icon"><Icon name="clock" size={40} class="text-primary" /></div>
+          <h3 class="service-card__title">SELF SERVICE</h3>
+          <p class="service-card__desc">"Cuci sendiri, tetap praktis."</p>
+          <ul class="service-card__features">
+            <li><Icon name="check" size={20} class="text-secondary flex-shrink-0" /> <span>Selesai dalam 90 menit</span></li>
+            <li><Icon name="check" size={20} class="text-secondary flex-shrink-0" /> <span>Privasi pakaian terjaga</span></li>
+            <li><Icon name="check" size={20} class="text-secondary flex-shrink-0" /> <span>Mesin modern & area nyaman</span></li>
+          </ul>
+          <Button variant="secondary" href="#popular" isFullWidth={true}>Lihat Detail</Button>
+        </Card>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 5. POPULAR SERVICES -->
+  <section id="popular" class="section">
+    <Container>
+      <div class="section-header">
+        <h2 class="section-title">Layanan Terpopuler</h2>
+        <p class="section-subtitle">Harga transparan tanpa biaya tersembunyi.</p>
+      </div>
+
+      <div class="popular-grid">
+        <div class="popular-group">
+          <h3 class="popular-group__title">Full Service & Satuan</h3>
+          <div class="pricing-list">
+            {fullServices.map(item => (
+              <div class="pricing-item">
+                <div class="pricing-item__info">
+                  <h4 class="pricing-item__name">{item.name}</h4>
+                  {item.description && <p class="pricing-item__desc">{item.description}</p>}
+                </div>
+                <div class="pricing-item__price">
+                  {formatCurrency(item.price)} <span class="pricing-item__unit">/{item.unit}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="popular-group">
+          <h3 class="popular-group__title">Self Service</h3>
+          <div class="pricing-list">
+            {selfServices.map(item => (
+              <div class="pricing-item">
+                <div class="pricing-item__info">
+                  <h4 class="pricing-item__name">{item.name}</h4>
+                  {item.description && <p class="pricing-item__desc">{item.description}</p>}
+                </div>
+                <div class="pricing-item__price">
+                  {formatCurrency(item.price)} <span class="pricing-item__unit">/{item.unit}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-8">
+        <Button variant="outline" href="/pricing">Lihat Semua Layanan & Harga</Button>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 6. PRICE CALCULATOR PREVIEW -->
+  <section id="pricing" class="section bg-primary-light">
+    <Container>
+      <div class="calculator-preview">
+        <div class="calculator-preview__content">
+          <h2 class="section-title">Berapa Biaya Laundry Kamu?</h2>
+          <p class="section-subtitle text-left">Gunakan kalkulator pintar kami untuk mengetahui estimasi biaya sebelum melakukan pemesanan.</p>
+          <ul class="feature-list mt-6 mb-8">
+            <li><Icon name="check" size={20} class="text-primary feature-icon" /> <span>Hitung Full Service & Satuan</span></li>
+            <li><Icon name="check" size={20} class="text-primary feature-icon" /> <span>Tambahkan biaya pengiriman</span></li>
+            <li><Icon name="check" size={20} class="text-primary feature-icon" /> <span>Transparan 100%</span></li>
+          </ul>
+          <Button variant="primary" size="lg">Hitung Harga Sekarang</Button>
+        </div>
+        <div class="calculator-preview__visual">
+          <Card class="calc-mockup">
+            <div class="calc-mockup__header">Estimasi Biaya</div>
+            <div class="calc-mockup__row">
+              <span>Full Service Reguler (3kg)</span>
+              <span>Rp 24.000</span>
+            </div>
+            <div class="calc-mockup__row">
+              <span>Bed Cover (1 pcs)</span>
+              <span>Rp 40.000</span>
+            </div>
+            <div class="calc-mockup__row calc-mockup__total">
+              <span>Total Estimasi</span>
+              <span>Rp 64.000</span>
+            </div>
+            <Button variant="primary" isFullWidth={true} class="mt-4">Booking via WA</Button>
+          </Card>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 7. PICKUP & DELIVERY -->
+  <section id="pickup" class="section bg-neutral">
+    <Container>
+      <div class="delivery-section">
+        <div class="delivery-content">
+          <div class="delivery-eyebrow">
+            <Badge variant="accent">Layanan Antar Jemput</Badge>
+          </div>
+          <h2 class="delivery-title">Malas keluar? Kami yang datang.</h2>
+          <p class="delivery-desc">
+            Nikmati kemudahan layanan Pickup & Delivery. Cukup siapkan cucian di depan pintu, kurir kami akan mengambilnya.
+          </p>
+          <ul class="delivery-features">
+            <li>
+              <Icon name="mapPin" size={20} class="text-primary feature-icon" /> 
+              <span>Gratis ongkir radius 3 km</span>
+            </li>
+            <li>
+              <Icon name="clock" size={20} class="text-primary feature-icon" /> 
+              <span>Penjemputan tepat waktu</span>
+            </li>
+            <li>
+              <Icon name="packageCheck" size={20} class="text-primary feature-icon" /> 
+              <span>Pengemasan aman & rapi</span>
+            </li>
+          </ul>
+          <div class="delivery-actions">
+            <Button variant="primary" size="lg" href={`https://wa.me/${companyData.whatsapp.number}`}>Booking Pickup</Button>
+          </div>
+        </div>
+        <div class="delivery-visual">
+          <div class="delivery-card">
+            <div class="delivery-icon"><Icon name="truck" size={40} class="text-primary" /></div>
+            <div class="delivery-route">
+              <span class="route-dot"></span>
+              <span class="route-line"></span>
+              <span class="route-dot route-dot--active"></span>
+            </div>
+            <div class="delivery-address">Diantar ke lokasi Anda...</div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 8. HOW IT WORKS -->
+  <section class="section">
+    <Container>
+      <div class="section-header">
+        <h2 class="section-title">Cara Kerja</h2>
+        <p class="section-subtitle">Proses mudah, cepat, dan tanpa ribet.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <h4 class="step-title">Pilih Layanan</h4>
+          <p class="step-desc">Tentukan layanan Full Service, Self Service, atau Satuan.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <h4 class="step-title">Isi Detail</h4>
+          <p class="step-desc">Informasikan berat estimasi atau jumlah item.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <h4 class="step-title">Konfirmasi via WA</h4>
+          <p class="step-desc">Kirim form otomatis ke WhatsApp kami.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <h4 class="step-title">Laundry Diproses</h4>
+          <p class="step-desc">Santai dan tunggu pakaianmu kembali fresh.</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 9. WHY FIND FRESH & 10. TESTIMONIALS -->
+  <section class="section bg-neutral">
+    <Container>
+      <div class="section-header">
+        <h2 class="section-title">Kenapa Memilih FindFresh?</h2>
+        <p class="section-subtitle">Lebih dari sekadar mencuci pakaian.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <TestimonialCard name="Budi S." role="Mahasiswa">
+          "Harganya transparan, dan bajuku beneran wangi fresh yang soft, ga nyengat. Cocok banget buat anak kosan."
+        </TestimonialCard>
+        <TestimonialCard name="Sarah A." role="Karyawan Swasta">
+          "Paling suka layanan pickup-nya. Kurirnya on-time dan bajuku dibungkus rapi banget pas balik. Sangat profesional."
+        </TestimonialCard>
+        <TestimonialCard name="Dina M." role="Ibu Rumah Tangga">
+          "Cuci bed cover di sini cepet banget dan bersih. Mesin Self Service-nya juga gede dan modern. Top deh!"
+        </TestimonialCard>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 11. FAQ PREVIEW -->
+  <section id="faq" class="section">
+    <Container size="md">
+      <div class="section-header">
+        <h2 class="section-title">Pertanyaan Umum</h2>
+      </div>
+
+      <div class="faq-list">
+        <Accordion question="Apa bedanya Full Service dan Self Service?">
+          Full Service berarti tim kami yang mencuci, mengeringkan, dan menyetrika pakaian Anda (terima beres). Sedangkan Self Service, Anda menyewa mesin kami untuk mencuci dan mengeringkan pakaian Anda sendiri dengan cepat.
+        </Accordion>
+        <Accordion question="Berapa minimum laundry kiloan?">
+          Minimum berat untuk laundry kiloan adalah 3 kg. Jika berat di bawah 3 kg, maka akan tetap dihitung seharga 3 kg.
+        </Accordion>
+        <Accordion question="Apakah pickup gratis?">
+          Ya, layanan antar-jemput gratis untuk area dalam radius 3 km dari lokasi FindFresh. Untuk jarak lebih dari 3 km akan dikenakan biaya tambahan sesuai jarak.
+        </Accordion>
+        <Accordion question="Apakah bisa laundry satuan?">
+          Bisa, kami melayani laundry satuan untuk pakaian khusus seperti jas, gaun, sepatu, helm, boneka, dan bed cover.
+        </Accordion>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 12. FINAL CTA -->
+  <section class="cta-section">
+    <Container>
+      <div class="cta-card">
+        <h2 class="cta-title">Siap Punya Laundry yang Lebih Fresh?</h2>
+        <p class="cta-subtitle">Bebaskan dirimu dari tumpukan baju kotor hari ini juga.</p>
+        <div class="cta-actions">
+          <Button variant="secondary" size="lg" href={`https://wa.me/${companyData.whatsapp.number}`}>Booking Laundry</Button>
+          <Button variant="outline" size="lg" href="#pricing" class="bg-white">Lihat Harga</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
 </Layout>
+
+<style>
+  /* Base Section Styles */
+  .section {
+    padding: 64px 0;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding: 80px 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding: 112px 0;
+    }
+  }
+  
+  .bg-neutral {
+    background-color: var(--color-neutral-100);
+  }
+
+  .bg-primary-light {
+    background-color: var(--color-primary-50);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-12);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-title {
+    margin-bottom: var(--spacing-3);
+  }
+
+  .section-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-neutral-500);
+  }
+
+  .text-primary {
+    color: var(--color-primary-500);
+  }
+
+  .text-left {
+    text-align: left;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .mt-4 {
+    margin-top: var(--spacing-4);
+  }
+  
+  .mt-8 {
+    margin-top: var(--spacing-8);
+  }
+
+  /* 2. Hero Section */
+  .hero-full {
+    position: relative;
+    margin-top: -72px; /* Pull behind navbar */
+    padding: 180px 0 140px; /* Offset for navbar */
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .hero-full__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero-full__bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-full__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0.2) 100%);
+  }
+
+  .hero-full__content {
+    position: relative;
+    z-index: 10;
+    max-width: 640px;
+    color: var(--color-neutral-white);
+  }
+
+  .hero-full__badge {
+    margin-bottom: var(--spacing-6);
+    display: inline-block;
+  }
+
+  .hero-full__title {
+    margin-bottom: var(--spacing-4);
+    color: var(--color-neutral-white);
+  }
+
+  .text-primary-light {
+    color: var(--color-primary-300);
+  }
+
+  .hero-full__description {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-8);
+    color: var(--color-neutral-200);
+    line-height: 1.6;
+  }
+
+  .hero-full__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  /* Global class for button glass in hero */
+  :global(.btn-glass) {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: white !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(8px);
+  }
+  :global(.btn-glass:hover) {
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: white !important;
+  }
+
+  @media (max-width: 639px) {
+    .hero-full {
+      padding: 100px 0 120px;
+      min-height: 70vh;
+    }
+    .hero-full__overlay {
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.7) 100%);
+    }
+    .hero-full__content {
+      text-align: center;
+      margin: 0 auto;
+    }
+    .hero-full__actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+    .hero-full__actions > :global(*) {
+      width: 100%;
+    }
+  }
+
+  /* 4. Value Strip */
+  .value-strip {
+    background-color: var(--color-neutral-white);
+    border-top: 1px solid var(--color-neutral-100);
+    border-bottom: 1px solid var(--color-neutral-100);
+    padding: var(--spacing-6) 0;
+  }
+
+  .values-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-6);
+  }
+
+  .value-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .value-icon {
+    font-size: var(--font-size-xl);
+  }
+
+  .value-text {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-neutral-700);
+    font-size: var(--font-size-sm);
+  }
+
+  @media (max-width: 639px) {
+    .values-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-4);
+      justify-items: center;
+    }
+    .value-item {
+      flex-direction: column;
+      text-align: center;
+      gap: var(--spacing-1);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .values-bar {
+      justify-content: space-between;
+    }
+    .value-text {
+      font-size: var(--font-size-base);
+    }
+  }
+
+  /* 3. Service Selector */
+  .service-selector {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-6);
+  }
+
+  .service-card {
+    text-align: center;
+    padding: var(--spacing-8);
+  }
+
+  .service-card__icon {
+    font-size: 64px;
+    margin-bottom: var(--spacing-4);
+  }
+
+  .service-card__title {
+    margin-bottom: var(--spacing-2);
+    font-family: var(--font-family-display);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .service-card__desc {
+    font-size: var(--font-size-lg);
+    color: var(--color-neutral-500);
+    margin-bottom: var(--spacing-6);
+    font-style: italic;
+  }
+
+  .service-card__features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: var(--spacing-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    flex-grow: 1;
+  }
+
+  .service-card__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    color: var(--color-neutral-700);
+  }
+
+  .text-secondary {
+    color: var(--color-secondary-500);
+  }
+  
+  .flex-shrink-0 {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  .opacity-50 {
+    opacity: 0.5;
+  }
+
+  @media (min-width: 768px) {
+    .service-selector {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* 5. Popular Services */
+  .popular-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+  }
+
+  .popular-group__title {
+    margin-bottom: var(--spacing-6);
+    padding-bottom: var(--spacing-2);
+    border-bottom: 2px solid var(--color-primary-100);
+  }
+
+  .pricing-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .pricing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-4);
+    background: var(--color-neutral-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pricing-item__name {
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--spacing-1);
+  }
+
+  .pricing-item__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-500);
+  }
+
+  .pricing-item__price {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-600);
+    font-size: var(--font-size-lg);
+    text-align: right;
+  }
+
+  .pricing-item__unit {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-400);
+    font-weight: var(--font-weight-normal);
+  }
+
+  @media (min-width: 768px) {
+    .popular-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* 6. Calculator Preview */
+  .calculator-preview {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-10);
+    align-items: center;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin: var(--spacing-6) 0 var(--spacing-8) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    color: var(--color-neutral-700);
+  }
+
+  .feature-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .calc-mockup {
+    border: 4px solid white;
+    border-top: 4px solid var(--color-primary-500);
+    background-color: var(--color-neutral-50);
+    overflow: hidden;
+  }
+
+  .calc-mockup__header {
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+    padding-bottom: var(--spacing-4);
+    border-bottom: 1px dashed var(--color-neutral-200);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .calc-mockup__row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-3);
+    color: var(--color-neutral-700);
+  }
+
+  .calc-mockup__total {
+    margin-top: var(--spacing-4);
+    padding-top: var(--spacing-4);
+    border-top: 1px dashed var(--color-neutral-200);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-lg);
+    color: var(--color-neutral-900);
+  }
+
+  @media (min-width: 768px) {
+    .calculator-preview {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* 7. Pickup Delivery */
+  .delivery-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-12);
+    align-items: center;
+  }
+
+  .delivery-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .delivery-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .delivery-title {
+    font-family: var(--font-family-display);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-3xl);
+    line-height: 1.2;
+    color: var(--color-neutral-900);
+    margin-bottom: 20px;
+  }
+
+  .delivery-desc {
+    color: var(--color-neutral-500);
+    font-size: var(--font-size-lg);
+    margin-bottom: 32px;
+    max-width: 560px;
+  }
+
+  .delivery-features {
+    list-style: none;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    width: 100%;
+  }
+
+  .delivery-features li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    color: var(--color-neutral-700);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .delivery-visual {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .delivery-card {
+    background: white;
+    padding: var(--spacing-8);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--color-neutral-100);
+  }
+
+  .delivery-icon {
+    margin-bottom: var(--spacing-6);
+    animation: bounce 2s infinite;
+  }
+
+  .delivery-route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-6);
+  }
+
+  .route-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--color-neutral-300);
+  }
+
+  .route-dot--active {
+    background-color: var(--color-primary-500);
+    box-shadow: 0 0 0 6px var(--color-primary-100);
+  }
+
+  .route-line {
+    height: 3px;
+    width: 80px;
+    background-color: var(--color-neutral-200);
+    margin: 0 var(--spacing-3);
+  }
+
+  .delivery-address {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-700);
+    font-size: var(--font-size-lg);
+  }
+
+  @media (min-width: 768px) {
+    .delivery-section {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-8);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .delivery-section {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--spacing-16);
+    }
+    .delivery-title {
+      font-size: var(--font-size-4xl);
+    }
+  }
+
+  /* 8. How it Works */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+  }
+
+  .step-item {
+    text-align: center;
+    position: relative;
+  }
+
+  .step-number {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-700);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-xl);
+    margin: 0 auto var(--spacing-4);
+    z-index: 2;
+    position: relative;
+  }
+
+  .step-title {
+    margin-bottom: var(--spacing-2);
+  }
+
+  .step-desc {
+    color: var(--color-neutral-500);
+  }
+
+  @media (min-width: 768px) {
+    .steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .steps-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 60%;
+      width: 80%;
+      height: 2px;
+      background-color: var(--color-primary-100);
+      z-index: 1;
+    }
+  }
+
+  /* 9. Testimonials */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-6);
+  }
+  @media (min-width: 768px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* 11. FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+  }
+
+  /* 12. Final CTA */
+  .cta-section {
+    padding-bottom: 64px;
+  }
+  @media (min-width: 768px) {
+    .cta-section {
+      padding-bottom: 80px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .cta-section {
+      padding-bottom: 112px;
+    }
+  }
+
+  .cta-card {
+    background-color: var(--color-primary-600);
+    color: var(--color-neutral-white);
+    padding: var(--spacing-12) var(--spacing-6);
+    border-radius: var(--radius-2xl);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-title {
+    color: var(--color-neutral-white);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .cta-subtitle {
+    color: var(--color-primary-100);
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-8);
+    max-width: 600px;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-4);
+    width: 100%;
+  }
+
+  @media (max-width: 639px) {
+    .cta-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cta-actions > * {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cta-card {
+      padding: var(--spacing-16);
+    }
+  }
+</style>

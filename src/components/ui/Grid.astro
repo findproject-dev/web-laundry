@@ -1,0 +1,47 @@
+---
+interface Props {
+  cols?: 1 | 2 | 3 | 4;
+  gap?: 'sm' | 'md' | 'lg' | 'xl';
+  class?: string;
+}
+
+const { 
+  cols = 3, 
+  gap = 'lg',
+  class: className = '' 
+} = Astro.props;
+---
+
+<div class:list={['grid-layout', `cols-${cols}`, `gap-${gap}`, className]}>
+  <slot />
+</div>
+
+<style>
+  .grid-layout {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile default */
+  }
+
+  /* Gaps */
+  .gap-sm { gap: var(--spacing-md); }
+  .gap-md { gap: var(--spacing-lg); }
+  .gap-lg { gap: var(--spacing-xl); }
+  .gap-xl { gap: var(--spacing-2xl); }
+
+  /* Tablet */
+  @media (min-width: 768px) {
+    .cols-2, .cols-3, .cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Desktop */
+  @media (min-width: 1024px) {
+    .cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

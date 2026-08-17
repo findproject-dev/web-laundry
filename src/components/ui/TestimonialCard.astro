@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  role: string;
+}
+
+const { name, role } = Astro.props;
+---
+
+<div class="testimonial-card">
+  <blockquote class="testimonial-card__quote">
+    <slot />
+  </blockquote>
+  <div class="testimonial-card__author">
+    <div class="author-avatar">{name.charAt(0)}</div>
+    <div class="author-info">
+      <div class="author-name">{name}</div>
+      <div class="author-role">{role}</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .testimonial-card {
+    background-color: var(--color-neutral-white);
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-neutral-100);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  }
+
+  @media (min-width: 1024px) {
+    .testimonial-card {
+      padding: 32px 28px;
+    }
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .testimonial-card__quote {
+    color: var(--color-neutral-700);
+    margin-bottom: 32px;
+    flex-grow: 1;
+    font-size: var(--font-size-lg);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  .testimonial-card__author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+  }
+
+  .author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .author-name {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
+    color: var(--color-neutral-900);
+    line-height: 1.4;
+  }
+
+  .author-role {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-500);
+    line-height: 1.4;
+  }
+</style>

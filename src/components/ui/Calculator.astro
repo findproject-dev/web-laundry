@@ -1,0 +1,1124 @@
+---
+import { pricingList, formatCurrency } from '../../data/pricing';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { companyData } from '../../data/company';
+
+// Convert pricing data to JSON to use in client-side script
+const pricingJson = JSON.stringify(pricingList);
+---
+
+<div class="calculator" id="laundry-calculator" data-pricing={pricingJson} data-wa={companyData.whatsapp.number}>
+  <div class="calc-steps">
+    
+    <!-- STEP 1: Pilih Kategori -->
+    <div class="calc-step active" id="step-1">
+      <div class="calc-step__header">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Pilih Kategori Layanan</h3>
+      </div>
+      <div class="calc-step__content">
+        <!-- Segmented Tabs -->
+        <div class="category-tabs">
+          <button type="button" class="tab-btn active" data-category="kiloan">Kiloan</button>
+          <button type="button" class="tab-btn" data-category="satuan">Satuan</button>
+          <button type="button" class="tab-btn" data-category="self-service">Self Service</button>
+        </div>
+
+        <!-- Dynamic Service Selection Area -->
+        <div class="service-selection-area mt-4">
+          
+          <!-- Kiloan Grid (Visible by default) -->
+          <div id="view-kiloan" class="service-view">
+            <div class="radio-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Satuan Custom Dropdown (Hidden by default) -->
+          <div id="view-satuan" class="service-view hidden">
+            <div class="custom-select" id="satuan-select">
+              <div class="custom-select-trigger" tabindex="0">
+                <span class="selected-text">Pilih Layanan Satuan...</span>
+                <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+              <div class="custom-select-dropdown">
+                <div class="custom-options-list">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Self Service Grid (Hidden by default) -->
+          <div id="view-self-service" class="service-view hidden">
+            <div class="radio-grid radio-grid--2col">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="service_desc" class="service-desc"></div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Quantity (Custom Stepper) -->
+    <div class="calc-step active" id="step-2">
+      <div class="calc-step__header">
+        <div class="step-num">2</div>
+        <div class="step-title-group">
+          <h3 class="step-title" id="qty_title">Kuantitas</h3>
+          <span class="step-subtitle" id="qty_subtitle">Minimal 3 kg</span>
+        </div>
+      </div>
+      <div class="calc-step__content">
+        <div class="stepper-control">
+          <button type="button" class="stepper-btn minus" id="btn_qty_minus" aria-label="Kurangi">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="stepper-display">
+            <input type="number" id="qty_input" class="stepper-input" value="3" min="0.1" step="0.5" aria-label="Jumlah atau Berat">
+            <span class="stepper-unit" id="qty_display_unit">kg</span>
+          </div>
+          <button type="button" class="stepper-btn plus" id="btn_qty_plus" aria-label="Tambah">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Pickup Option -->
+    <div class="calc-step active" id="step-pickup">
+      <div class="calc-step__header">
+        <div class="step-num"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+        <h3 class="step-title">Opsi Pengiriman</h3>
+      </div>
+      <div class="calc-step__content">
+        <div class="pickup-grid">
+          <label class="pickup-card">
+            <input type="radio" name="calc_pickup" value="outlet" checked>
+            <div class="pickup-card__content">
+              <span class="pickup-title">Antar ke Outlet</span>
+              <span class="pickup-desc">Drop-off mandiri</span>
+            </div>
+          </label>
+          <label class="pickup-card">
+            <input type="radio" name="calc_pickup" value="delivery">
+            <div class="pickup-card__content">
+              <span class="pickup-title">Pickup & Delivery</span>
+              <span class="pickup-desc text-success">Gratis hingga radius 3 km. Area di luar radius dapat dikenakan biaya tambahan.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY PANEL -->
+  <div class="calc-summary">
+    <div class="summary-header">
+      <h3>Estimasi Biaya</h3>
+    </div>
+    <div class="summary-body" id="summary_body">
+      <div class="summary-row">
+        <span class="summary-label">Layanan</span>
+        <span class="summary-value" id="summary_service_name">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Harga Dasar</span>
+        <span class="summary-value" id="summary_service_price">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label" id="summary_qty_label">Kuantitas</span>
+        <span class="summary-value" id="summary_qty_val">-</span>
+      </div>
+      
+      <hr class="summary-divider" />
+      
+      <div class="summary-row summary-total">
+        <span class="summary-label">Total Estimasi</span>
+        <div class="total-wrapper">
+          <span id="summary_starting_badge" class="starting-badge hidden">Mulai dari</span>
+          <span class="summary-value text-primary" id="summary_total">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- NEW: Customer Info Form for Priority 1 -->
+      <div class="customer-form">
+        <div class="form-group">
+          <label for="cust_name" class="form-label">Nama <span class="required">*</span></label>
+          <input type="text" id="cust_name" class="form-input" placeholder="Masukkan nama Anda" required maxlength="50" autocomplete="name" />
+        </div>
+        <div class="form-group hidden" id="address_group">
+          <label for="cust_address" class="form-label">Alamat Pickup <span class="required">*</span></label>
+          <textarea id="cust_address" class="form-input form-textarea" rows="2" placeholder="Masukkan alamat lengkap untuk penjemputan" maxlength="200"></textarea>
+        </div>
+      </div>
+      
+      <div class="summary-note">
+        * Harga yang tampil merupakan estimasi. Harga akhir dapat disesuaikan setelah pemeriksaan barang oleh tim kami.
+      </div>
+
+      <div class="summary-actions">
+        <Button variant="primary" size="lg" isFullWidth={true} id="btn_booking" href="#">Booking via WhatsApp</Button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ==========================================================================
+     LAYOUT & CONTAINERS
+     ========================================================================== */
+  .calculator {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--color-neutral-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-neutral-200);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .calculator {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+
+  .calc-steps {
+    padding: var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8); /* 32px */
+  }
+
+  @media (min-width: 768px) {
+    .calc-steps {
+      padding: var(--spacing-8); /* 32px */
+    }
+  }
+
+  /* ==========================================================================
+     STEP HEADERS
+     ========================================================================== */
+  .calc-step__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-700);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-sm);
+    flex-shrink: 0;
+  }
+
+  .step-title-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+    margin: 0;
+    line-height: 32px; /* Align with step-num */
+  }
+
+  .step-subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-500);
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* ==========================================================================
+     STEP 1: CATEGORY TABS
+     ========================================================================== */
+  .category-tabs {
+    display: flex;
+    background: var(--color-neutral-100);
+    padding: var(--spacing-1);
+    border-radius: var(--radius-lg);
+    gap: 2px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: var(--spacing-3) var(--spacing-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-600);
+    border-radius: calc(var(--radius-lg) - 4px);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: center;
+  }
+
+  .tab-btn:hover {
+    color: var(--color-neutral-900);
+  }
+
+  .tab-btn.active {
+    background: var(--color-neutral-white);
+    color: var(--color-primary-600);
+    box-shadow: 0 2px 4px rgb(15 23 42 / 0.05);
+  }
+
+  .mt-4 { margin-top: var(--spacing-4); }
+  .hidden { display: none !important; }
+
+  /* ==========================================================================
+     SERVICE RADIO CARDS (KILOAN & SELF SERVICE)
+     ========================================================================== */
+  .radio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3);
+  }
+
+  @media (min-width: 640px) {
+    .radio-grid { grid-template-columns: repeat(3, 1fr); }
+    .radio-grid--2col { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .radio-card {
+    position: relative;
+    cursor: pointer;
+    display: block;
+  }
+
+  .radio-card input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .radio-card__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--spacing-4) var(--spacing-2);
+    background: var(--color-neutral-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    height: 100%;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-700);
+  }
+
+  .radio-card input:checked + .radio-card__content {
+    border-color: var(--color-primary-500);
+    background: var(--color-primary-50);
+    color: var(--color-primary-700);
+  }
+  
+  .radio-card input:focus-visible + .radio-card__content {
+    box-shadow: 0 0 0 2px var(--color-primary-300);
+  }
+
+  /* ==========================================================================
+     CUSTOM DROPDOWN (SATUAN)
+     ========================================================================== */
+  .custom-select {
+    position: relative;
+    width: 100%;
+    user-select: none;
+  }
+
+  .custom-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--spacing-4);
+    height: 52px;
+    background: var(--color-neutral-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: var(--font-size-base);
+    color: var(--color-neutral-900);
+    font-weight: var(--font-weight-medium);
+    transition: all var(--transition-fast);
+  }
+
+  .custom-select-trigger:focus-visible {
+    outline: none;
+    border-color: var(--color-primary-400);
+    box-shadow: 0 0 0 4px var(--color-primary-50);
+  }
+
+  .custom-select.is-open .custom-select-trigger {
+    border-color: var(--color-primary-500);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .custom-select.is-open .chevron {
+    transform: rotate(180deg);
+  }
+
+  .chevron {
+    color: var(--color-neutral-500);
+    transition: transform var(--transition-fast);
+  }
+
+  .custom-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-neutral-white);
+    border: 1px solid var(--color-neutral-200);
+    border-top: none;
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .custom-select.is-open .custom-select-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .custom-option {
+    padding: var(--spacing-3) var(--spacing-4);
+    cursor: pointer;
+    font-size: var(--font-size-base);
+    color: var(--color-neutral-700);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-neutral-100);
+    transition: background var(--transition-fast);
+  }
+  
+  .custom-option:last-child {
+    border-bottom: none;
+  }
+
+  .custom-option:hover {
+    background: var(--color-neutral-50);
+  }
+
+  .custom-option.selected {
+    background: var(--color-primary-50);
+    color: var(--color-primary-700);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .option-price {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-500);
+  }
+
+  .service-desc {
+    margin-top: var(--spacing-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-500);
+    min-height: 20px;
+  }
+
+  /* ==========================================================================
+     STEP 2: CUSTOM STEPPER
+     ========================================================================== */
+  .stepper-control {
+    display: flex;
+    align-items: center;
+    max-width: 300px;
+    background: var(--color-neutral-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 56px;
+  }
+
+  .stepper-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 100%;
+    background: var(--color-neutral-50);
+    border: none;
+    cursor: pointer;
+    color: var(--color-neutral-600);
+    transition: all var(--transition-fast);
+  }
+
+  .stepper-btn:hover:not(:disabled) {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-900);
+  }
+
+  .stepper-btn:active:not(:disabled) {
+    background: var(--color-neutral-200);
+  }
+
+  .stepper-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .stepper-display {
+    flex: 1;
+    display: flex;
+    align-items: center; /* FIXED ALIGNMENT BUG */
+    justify-content: center;
+    gap: 4px;
+    border-left: 1px solid var(--color-neutral-200);
+    border-right: 1px solid var(--color-neutral-200);
+    height: 100%;
+    font-family: var(--font-family-body);
+  }
+
+  .stepper-input {
+    width: 70px;
+    text-align: right; /* Right align so the number sits cleanly next to the unit */
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+    border: none;
+    background: transparent;
+    appearance: none;
+    -moz-appearance: textfield;
+    padding: 0;
+    margin: 0;
+  }
+  .stepper-input:focus {
+    outline: none;
+  }
+  .stepper-input::-webkit-outer-spin-button,
+  .stepper-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .stepper-unit {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-500);
+    font-weight: var(--font-weight-medium);
+    margin-top: 6px; /* visually align with the large font */
+  }
+
+  /* ==========================================================================
+     STEP 3: PICKUP OPTIONS
+     ========================================================================== */
+  .pickup-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3);
+  }
+  @media (min-width: 640px) {
+    .pickup-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .pickup-card {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .pickup-card input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .pickup-card__content {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-4);
+    background: var(--color-neutral-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+  }
+
+  .pickup-title {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
+    color: var(--color-neutral-900);
+    margin-bottom: 2px;
+  }
+
+  .pickup-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-500);
+  }
+
+  .text-success {
+    color: var(--color-secondary-600);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .pickup-card input:checked + .pickup-card__content {
+    border-color: var(--color-primary-500);
+    background: var(--color-primary-50);
+  }
+  
+  .pickup-card input:focus-visible + .pickup-card__content {
+    box-shadow: 0 0 0 2px var(--color-primary-300);
+  }
+
+  /* ==========================================================================
+     SUMMARY PANEL
+     ========================================================================== */
+  .calc-summary {
+    background: var(--color-neutral-50);
+    border-top: 1px solid var(--color-neutral-200);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 1024px) {
+    .calc-summary {
+      border-top: none;
+      border-left: 1px solid var(--color-neutral-200);
+    }
+  }
+
+  .summary-header {
+    padding: var(--spacing-6);
+    border-bottom: 1px dashed var(--color-neutral-200);
+  }
+
+  .summary-header h3 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+  }
+
+  .summary-body {
+    padding: var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    flex-grow: 1;
+    transition: background-color 0.3s ease;
+  }
+
+  /* Flash animation on update */
+  .summary-body.flash-update {
+    animation: flash 0.5s ease-out;
+  }
+  @keyframes flash {
+    0% { background-color: var(--color-primary-100); }
+    100% { background-color: transparent; }
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .summary-label {
+    color: var(--color-neutral-500);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .summary-value {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-900);
+    text-align: right;
+  }
+
+  .summary-divider {
+    border: 0;
+    border-top: 1px dashed var(--color-neutral-200);
+    margin: var(--spacing-2) 0;
+  }
+
+  .summary-total {
+    align-items: center;
+  }
+
+  .summary-total .summary-label {
+    color: var(--color-neutral-900);
+    font-size: var(--font-size-lg);
+  }
+
+  .summary-total .summary-value {
+    font-size: var(--font-size-3xl);
+  }
+
+  .text-primary {
+    color: var(--color-primary-600) !important;
+  }
+
+  .total-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .starting-badge {
+    font-size: var(--font-size-xs);
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-700);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Customer Form */
+  .customer-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    margin: var(--spacing-4) 0;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+  .form-label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-700);
+  }
+  .required {
+    color: #ef4444;
+  }
+  .form-input {
+    width: 100%;
+    background-color: var(--color-neutral-white);
+    border: 1px solid var(--color-neutral-300);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    min-height: 48px;
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    color: var(--color-neutral-900);
+    transition: all var(--transition-fast);
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px var(--color-primary-50);
+  }
+  .form-textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .summary-note {
+    font-size: var(--font-size-xs);
+    color: var(--color-neutral-500);
+    line-height: 1.5;
+    margin-top: var(--spacing-4);
+  }
+
+  .summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: var(--spacing-6);
+  }
+</style>
+
+<script>
+  // Interface equivalent for JS
+  const calcContainer = document.getElementById('laundry-calculator');
+  if (calcContainer) {
+    const pricingData = JSON.parse(calcContainer.dataset.pricing || '[]');
+    const waNumber = calcContainer.dataset.wa || '';
+
+    // Formatter
+    const formatRp = (num: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+
+    // Filtered Data
+    const dataKiloan = pricingData.filter((p: any) => p.serviceId === 'full-service');
+    const dataSatuan = pricingData.filter((p: any) => p.serviceId === 'satuan');
+    const dataSelf = pricingData.filter((p: any) => p.serviceId === 'self-service');
+
+    // DOM Elements
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const viewKiloan = document.getElementById('view-kiloan');
+    const viewSatuan = document.getElementById('view-satuan');
+    const viewSelf = document.getElementById('view-self-service');
+    const serviceDesc = document.getElementById('service_desc');
+    
+    // Custom Dropdown Elements
+    const customSelect = document.getElementById('satuan-select');
+    const selectTrigger = customSelect?.querySelector('.custom-select-trigger');
+    const selectText = customSelect?.querySelector('.selected-text');
+    const optionsList = customSelect?.querySelector('.custom-options-list');
+
+    // Stepper Elements
+    const btnMinus = document.getElementById('btn_qty_minus') as HTMLButtonElement;
+    const btnPlus = document.getElementById('btn_qty_plus') as HTMLButtonElement;
+    const qtyInput = document.getElementById('qty_input') as HTMLInputElement;
+    const qtyDisplayUnit = document.getElementById('qty_display_unit');
+    const qtyTitle = document.getElementById('qty_title');
+    const qtySubtitle = document.getElementById('qty_subtitle');
+    
+    const radiosPickup = document.querySelectorAll('input[name="calc_pickup"]');
+    
+    // Summary Elements
+    const summaryBody = document.getElementById('summary_body');
+    const sumServiceName = document.getElementById('summary_service_name');
+    const sumServicePrice = document.getElementById('summary_service_price');
+    const sumQtyLabel = document.getElementById('summary_qty_label');
+    const sumQtyVal = document.getElementById('summary_qty_val');
+    const sumTotal = document.getElementById('summary_total');
+    const sumStartingBadge = document.getElementById('summary_starting_badge');
+    const btnBooking = document.getElementById('btn_booking') as HTMLAnchorElement;
+
+    // State
+    let currentCategory = 'kiloan';
+    let currentServiceObj: any = dataKiloan[1]; // Default to Cuci Setrika
+    let currentQty = currentServiceObj.minQuantity || 1;
+
+    function init() {
+      renderKiloan();
+      renderSatuanDropdown();
+      renderSelfService();
+      attachListeners();
+      selectService(currentServiceObj.id);
+    }
+
+    function renderKiloan() {
+      const grid = viewKiloan?.querySelector('.radio-grid');
+      if (!grid) return;
+      grid.innerHTML = dataKiloan.map((item: any) => `
+        <label class="radio-card">
+          <input type="radio" name="kiloan_service" value="${item.id}" ${item.id === currentServiceObj.id ? 'checked' : ''}>
+          <div class="radio-card__content">${item.name}</div>
+        </label>
+      `).join('');
+      
+      grid.querySelectorAll('input').forEach(input => {
+        input.addEventListener('change', (e) => {
+          const id = (e.target as HTMLInputElement).value;
+          selectService(id);
+        });
+      });
+    }
+
+    function renderSelfService() {
+      const grid = viewSelf?.querySelector('.radio-grid');
+      if (!grid) return;
+      grid.innerHTML = dataSelf.map((item: any) => `
+        <label class="radio-card">
+          <input type="radio" name="self_service" value="${item.id}">
+          <div class="radio-card__content">${item.name}</div>
+        </label>
+      `).join('');
+      
+      grid.querySelectorAll('input').forEach(input => {
+        input.addEventListener('change', (e) => {
+          const id = (e.target as HTMLInputElement).value;
+          selectService(id);
+        });
+      });
+    }
+
+    function renderSatuanDropdown() {
+      if (!optionsList) return;
+      optionsList.innerHTML = dataSatuan.map((item: any) => `
+        <div class="custom-option" data-id="${item.id}">
+          <span class="option-name">${item.name}</span>
+          <span class="option-price">${formatRp(item.price)}/${item.unit}</span>
+        </div>
+      `).join('');
+
+      optionsList.querySelectorAll('.custom-option').forEach(opt => {
+        opt.addEventListener('click', (e) => {
+          const id = (e.currentTarget as HTMLElement).dataset.id;
+          if(id) selectService(id);
+          customSelect?.classList.remove('is-open');
+        });
+      });
+    }
+
+    function attachListeners() {
+      // Tab Switching
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const targetCategory = (e.currentTarget as HTMLElement).dataset.category;
+          if (targetCategory && targetCategory !== currentCategory) {
+            switchCategory(targetCategory);
+          }
+        });
+      });
+
+      // Custom Dropdown Logic
+      selectTrigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        customSelect?.classList.toggle('is-open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!customSelect?.contains(e.target as Node)) {
+          customSelect?.classList.remove('is-open');
+        }
+      });
+
+      // Stepper Logic: Let user type freely
+      qtyInput.addEventListener('input', (e) => {
+        const val = parseFloat((e.target as HTMLInputElement).value);
+        if (!isNaN(val)) {
+          currentQty = val;
+          calculate(); // Recalculate summary without overwriting input value
+        }
+      });
+
+      // On blur, fix empty or invalid input visually
+      qtyInput.addEventListener('blur', (e) => {
+        const val = parseFloat((e.target as HTMLInputElement).value);
+        if (isNaN(val) || val <= 0) {
+          currentQty = 1; 
+          qtyInput.value = "1";
+          calculate();
+        } else {
+          // If valid, just ensure internal state matches what's typed
+          qtyInput.value = currentQty.toString();
+        }
+      });
+
+      btnMinus.addEventListener('click', () => {
+        const step = currentServiceObj.unit === 'kg' || currentServiceObj.unit === 'meter' ? 0.5 : 1;
+        const minVal = currentServiceObj.unit === 'kg' || currentServiceObj.unit === 'meter' ? 0.1 : 1;
+        if (currentQty - step >= minVal) {
+          currentQty = Math.round((currentQty - step) * 100) / 100; // fix float precision
+          qtyInput.value = currentQty.toString();
+          calculate();
+        }
+      });
+
+      btnPlus.addEventListener('click', () => {
+        const step = currentServiceObj.unit === 'kg' || currentServiceObj.unit === 'meter' ? 0.5 : 1;
+        currentQty = Math.round((currentQty + step) * 100) / 100;
+        qtyInput.value = currentQty.toString();
+        calculate();
+      });
+
+      // Pickup Option
+      radiosPickup.forEach(r => {
+        r.addEventListener('change', calculate);
+      });
+    }
+
+    function switchCategory(category: string) {
+      currentCategory = category;
+      
+      // Update UI Tabs
+      tabBtns.forEach(btn => {
+        btn.classList.toggle('active', (btn as HTMLElement).dataset.category === category);
+      });
+
+      // Toggle Views
+      viewKiloan?.classList.add('hidden');
+      viewSatuan?.classList.add('hidden');
+      viewSelf?.classList.add('hidden');
+
+      // Select default service for the new category
+      let defaultId = '';
+      if (category === 'kiloan') {
+        viewKiloan?.classList.remove('hidden');
+        defaultId = dataKiloan[1].id; // Cuci Setrika
+        const defaultRadio = viewKiloan?.querySelector(`input[value="${defaultId}"]`) as HTMLInputElement;
+        if (defaultRadio) defaultRadio.checked = true;
+      } else if (category === 'satuan') {
+        viewSatuan?.classList.remove('hidden');
+        defaultId = dataSatuan[0].id; // First item
+      } else if (category === 'self-service') {
+        viewSelf?.classList.remove('hidden');
+        defaultId = dataSelf[0].id; // First item
+        const defaultRadio = viewSelf?.querySelector(`input[value="${defaultId}"]`) as HTMLInputElement;
+        if (defaultRadio) defaultRadio.checked = true;
+      }
+      
+      selectService(defaultId);
+    }
+
+    function selectService(id: string) {
+      currentServiceObj = pricingData.find((p: any) => p.id === id);
+      if (!currentServiceObj) return;
+
+      // Reset Qty to minimum for this service
+      currentQty = currentServiceObj.minQuantity || 1;
+      qtyInput.value = currentQty.toString();
+
+      // Update Service Description
+      if (serviceDesc) {
+        serviceDesc.textContent = currentServiceObj.description || '';
+      }
+
+      // Update Satuan Dropdown text if Satuan
+      if (currentCategory === 'satuan' && selectText) {
+        selectText.textContent = currentServiceObj.name;
+        // Update active state in dropdown list
+        optionsList?.querySelectorAll('.custom-option').forEach(opt => {
+          opt.classList.toggle('selected', (opt as HTMLElement).dataset.id === id);
+        });
+      }
+
+      // Update Stepper Labels
+      if (currentServiceObj.unit === 'kg') {
+        if(qtyTitle) qtyTitle.textContent = 'Berat Cucian';
+        if(qtyDisplayUnit) qtyDisplayUnit.textContent = 'kg';
+        qtyInput.step = "0.5";
+      } else if (currentServiceObj.unit === 'pcs' || currentServiceObj.unit === 'set') {
+        if(qtyTitle) qtyTitle.textContent = 'Jumlah Item';
+        if(qtyDisplayUnit) qtyDisplayUnit.textContent = currentServiceObj.unit;
+        qtyInput.step = "1";
+      } else if (currentServiceObj.unit === 'load') {
+        if(qtyTitle) qtyTitle.textContent = 'Jumlah Mesin';
+        if(qtyDisplayUnit) qtyDisplayUnit.textContent = 'load';
+        qtyInput.step = "1";
+      } else if (currentServiceObj.unit === 'meter') {
+        if(qtyTitle) qtyTitle.textContent = 'Ukuran';
+        if(qtyDisplayUnit) qtyDisplayUnit.textContent = 'm²';
+        qtyInput.step = "0.5";
+      }
+
+      // Update Minimum subtitle
+      if (qtySubtitle) {
+        const min = currentServiceObj.minQuantity || 1;
+        qtySubtitle.textContent = `Minimal ${min} ${currentServiceObj.unit === 'meter' ? 'm²' : currentServiceObj.unit}`;
+      }
+
+      calculate();
+    }
+
+    function calculate() {
+      if (!currentServiceObj) return;
+
+      // Stepper button state (disable minus if pressing it would go below 0.1 or 1)
+      const minVal = currentServiceObj.unit === 'kg' || currentServiceObj.unit === 'meter' ? 0.1 : 1;
+      const step = currentServiceObj.unit === 'kg' || currentServiceObj.unit === 'meter' ? 0.5 : 1;
+      btnMinus.disabled = currentQty - step < minVal;
+
+      // Math
+      const minConstraint = currentServiceObj.minQuantity || 1;
+      const effectiveQty = Math.max(currentQty, minConstraint);
+      const total = effectiveQty * currentServiceObj.price;
+      
+      // Flash animation trigger
+      if (summaryBody) {
+        summaryBody.classList.remove('flash-update');
+        void summaryBody.offsetWidth; // trigger reflow
+        summaryBody.classList.add('flash-update');
+      }
+
+      // Summary Panel Updates
+      if (sumServiceName) sumServiceName.textContent = currentServiceObj.name;
+      if (sumServicePrice) sumServicePrice.textContent = `${formatRp(currentServiceObj.price)}/${currentServiceObj.unit}`;
+      
+      if (sumQtyLabel) sumQtyLabel.textContent = `Kuantitas (${currentQty} ${currentServiceObj.unit})`;
+      
+      if (sumQtyVal) {
+        if (currentQty < minConstraint) {
+          sumQtyVal.innerHTML = `<span style="font-size: 0.75rem; color: var(--color-neutral-500); margin-right: 4px; font-weight: normal;">(Dihitung ${minConstraint})</span>${formatRp(total)}`;
+        } else {
+          sumQtyVal.textContent = formatRp(total);
+        }
+      }
+      
+      if (sumTotal) sumTotal.textContent = formatRp(total);
+
+      // Handle "Mulai dari"
+      if (currentServiceObj.isStartingPrice) {
+        sumStartingBadge?.classList.remove('hidden');
+      } else {
+        sumStartingBadge?.classList.add('hidden');
+      }
+
+      // Handle Pickup Address Visibility
+      let isDeliv = false;
+      radiosPickup.forEach(r => {
+        if ((r as HTMLInputElement).checked && (r as HTMLInputElement).value === 'delivery') isDeliv = true;
+      });
+      const addressGroup = document.getElementById('address_group');
+      if (isDeliv) {
+        addressGroup?.classList.remove('hidden');
+      } else {
+        addressGroup?.classList.add('hidden');
+      }
+    }
+
+    // Attach custom listener for booking click
+    if (btnBooking) {
+      btnBooking.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const custName = document.getElementById('cust_name') as HTMLInputElement;
+        const custAddress = document.getElementById('cust_address') as HTMLTextAreaElement;
+        
+        const name = custName?.value.trim();
+        if (!name) {
+          alert('Mohon isi Nama Anda sebelum melanjutkan.');
+          custName?.focus();
+          return;
+        }
+
+        let isDeliv = false;
+        radiosPickup.forEach(r => {
+          if ((r as HTMLInputElement).checked && (r as HTMLInputElement).value === 'delivery') isDeliv = true;
+        });
+
+        const address = custAddress?.value.trim();
+        if (isDeliv && !address) {
+          alert('Mohon isi Alamat Pickup sebelum melanjutkan.');
+          custAddress?.focus();
+          return;
+        }
+
+        // Calculate final again just in case
+        const minConstraint = currentServiceObj.minQuantity || 1;
+        const effectiveQty = Math.max(currentQty, minConstraint);
+        const total = effectiveQty * currentServiceObj.price;
+        const priceStr = (currentServiceObj.isStartingPrice ? 'Mulai dari ' : '') + formatRp(total);
+        const pickupStr = isDeliv ? 'Pickup & Delivery' : 'Datang ke Outlet';
+
+        // Build WhatsApp Message
+        let msg = `Halo FindFresh! Saya ingin memesan layanan laundry.\n\nDetail Pesanan:\n- Nama: ${name}\n- Layanan: ${currentServiceObj.name}\n- Jumlah/Berat: ${currentQty} ${currentServiceObj.unit}\n- Opsi Pengiriman: ${pickupStr}\n`;
+        
+        if (isDeliv) {
+          msg += `- Alamat Pickup: ${address}\n`;
+        }
+        
+        msg += `- Estimasi Total: ${priceStr}\n\nMohon info ketersediaan. Terima kasih!`;
+
+        const encodedMsg = encodeURIComponent(msg);
+        window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, '_blank');
+      });
+    }
+
+    // Run
+    init();
+  }
+</script>

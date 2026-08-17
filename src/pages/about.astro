@@ -1,0 +1,224 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import Card from '../components/ui/Card.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { companyData } from '../data/company';
+---
+
+<Layout title="Tentang Kami">
+  <!-- 1. Hero -->
+  <section class="about-hero bg-primary-light">
+    <Container size="md">
+      <div class="about-hero__inner">
+        <h1 class="display-heading text-primary">Freshness You Can Trust.</h1>
+        <p class="about-hero__desc">
+          Kami mendefinisikan ulang cara merawat pakaian dengan fokus pada kebersihan, transparansi, dan kemudahan.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 2. FindFresh Story -->
+  <section class="section">
+    <Container size="md">
+      <div class="story-content">
+        <h2 class="section-title text-center">Tentang FindFresh</h2>
+        <p class="text-lg">
+          FindFresh lahir dari sebuah pemahaman sederhana: urusan mencuci pakaian seharusnya tidak menjadi beban yang menyita waktu Anda. Kami hadir sebagai solusi laundry modern yang dirancang untuk menjawab kebutuhan gaya hidup saat ini yang serba cepat, praktis, namun tetap menuntut kualitas terbaik.
+        </p>
+        <p class="text-lg">
+          Kami memadukan pendekatan profesional dengan harga yang sepenuhnya transparan. Tanpa biaya tersembunyi dan tanpa proses yang membingungkan. Apapun pilihan Anda, baik <strong>Full Service</strong> di mana kami menangani semuanya hingga tuntas, maupun <strong>Self Service</strong> bagi Anda yang membutuhkan fleksibilitas, kami memastikan setiap helai pakaian Anda ditangani dengan tingkat kebersihan dan perawatan optimal.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 3. Service Philosophy -->
+  <section class="section bg-neutral">
+    <Container>
+      <div class="section-header text-center">
+        <h2 class="section-title">Filosofi Layanan Kami</h2>
+        <p class="section-subtitle">Nilai-nilai inti yang kami pegang dalam setiap layanan.</p>
+      </div>
+
+      <div class="philosophy-grid">
+        <Card class="philosophy-card text-center">
+          <div class="philosophy-icon"><Icon name="sparkles" size={40} class="text-primary" /></div>
+          <h3>Clean</h3>
+          <p>Standar kebersihan tinggi untuk hasil yang segar dan bebas noda membandel.</p>
+        </Card>
+        <Card class="philosophy-card text-center">
+          <div class="philosophy-icon"><Icon name="hand" size={40} class="text-primary" /></div>
+          <h3>Careful</h3>
+          <p>Penanganan profesional yang memahami karakteristik setiap jenis material pakaian.</p>
+        </Card>
+        <Card class="philosophy-card text-center">
+          <div class="philosophy-icon"><Icon name="search" size={40} class="text-primary" /></div>
+          <h3>Transparent</h3>
+          <p>Sistem harga jujur dan terbuka. Anda selalu tahu apa yang Anda bayar sejak awal.</p>
+        </Card>
+        <Card class="philosophy-card text-center">
+          <div class="philosophy-icon"><Icon name="phone" size={40} class="text-primary" /></div>
+          <h3>Convenient</h3>
+          <p>Proses pemesanan mudah melalui WhatsApp dan layanan antar-jemput langsung ke pintu Anda.</p>
+        </Card>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 4. Process -->
+  <section class="section">
+    <Container size="md">
+      <div class="section-header text-center">
+        <h2 class="section-title">Proses Penanganan Laundry</h2>
+      </div>
+
+      <div class="process-timeline">
+        <div class="process-item">
+          <div class="process-step">1</div>
+          <div class="process-content">
+            <h4>Penerimaan & Pemeriksaan</h4>
+            <p>Pakaian diterima dan diperiksa jenis bahan, warna, serta noda khusus untuk menentukan metode penanganan terbaik.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-step">2</div>
+          <div class="process-content">
+            <h4>Pembersihan Menyeluruh</h4>
+            <p>Pakaian dicuci secara terpisah menggunakan detergen ramah lingkungan dan pelembut yang menjaga kesegaran serat kain.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-step">3</div>
+          <div class="process-content">
+            <h4>Pengeringan & Penyetrikaan</h4>
+            <p>Dikeringkan sempurna menggunakan mesin khusus, lalu disetrika dengan suhu ideal agar bebas kerut tanpa merusak bahan.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-step">4</div>
+          <div class="process-content">
+            <h4>Pengepakan Rapi</h4>
+            <p>Dikemas secara aman, higienis, dan rapi agar pakaian tetap segar saat dikembalikan ke tangan Anda.</p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 5. CTA -->
+  <section class="section bg-neutral text-center">
+    <Container>
+      <h2 class="section-title">Ingin mencoba pengalaman FindFresh?</h2>
+      <p class="section-subtitle mb-6">Pesan sekarang dan biarkan kami yang mengurus pakaian Anda.</p>
+      <Button variant="primary" size="lg" href="/booking">Booking Laundry</Button>
+    </Container>
+  </section>
+</Layout>
+
+<style>
+  /* Utilities */
+  .section { padding: var(--spacing-3xl) 0; }
+  .bg-neutral { background-color: var(--color-neutral-100); }
+  .bg-primary-light { background-color: var(--color-primary-50); }
+  .text-primary { color: var(--color-primary-600); }
+  .text-center { text-align: center; }
+  .text-lg { font-size: var(--font-size-lg); color: var(--color-neutral-600); line-height: 1.8; margin-bottom: var(--spacing-md); }
+  .mb-6 { margin-bottom: var(--spacing-lg); }
+  .section-header { margin-bottom: var(--spacing-2xl); max-width: 600px; margin-left: auto; margin-right: auto; }
+  .section-title { margin-bottom: 0.75rem; }
+  .section-subtitle { font-size: var(--font-size-lg); color: var(--color-neutral-500); }
+
+  /* Hero */
+  .about-hero {
+    padding: var(--spacing-3xl) 0 2.5rem;
+    text-align: center;
+  }
+  .about-hero__desc {
+    font-size: var(--font-size-xl);
+    color: var(--color-neutral-600);
+    margin-top: var(--spacing-lg);
+  }
+
+  /* Story */
+  .story-content {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-neutral-100);
+  }
+  @media (min-width: 768px) {
+    .story-content { padding: var(--spacing-2xl); }
+  }
+
+  /* Philosophy */
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+  .philosophy-icon {
+    font-size: 48px;
+    margin-bottom: var(--spacing-md);
+  }
+  .philosophy-card h3 {
+    margin-bottom: var(--spacing-sm);
+  }
+  @media (min-width: 640px) {
+    .philosophy-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .philosophy-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* Process Timeline */
+  .process-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    position: relative;
+  }
+  .process-timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background-color: var(--color-primary-100);
+    z-index: 0;
+  }
+  .process-item {
+    display: flex;
+    gap: var(--spacing-lg);
+    position: relative;
+    z-index: 1;
+  }
+  .process-step {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-primary-500);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 8px var(--color-neutral-50); /* match background of body, if body was neutral-50. Since it's inside a non-colored section, body is neutral-50 */
+  }
+  .process-content {
+    padding-top: var(--spacing-sm);
+  }
+  .process-content h4 {
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+  }
+  .process-content p {
+    color: var(--color-neutral-600);
+  }
+</style>

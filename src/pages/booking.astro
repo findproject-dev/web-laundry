@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import BookingForm from '../components/ui/BookingForm.astro';
+---
+
+<Layout title="Booking Laundry">
+  <section class="booking-page bg-neutral">
+    <Container size="xl">
+      <div class="booking-header text-center">
+        <h1 class="display-heading text-primary">Booking Laundry</h1>
+        <p class="section-subtitle">Pesan layanan FindFresh sekarang. Tim kami akan segera merespon pesanan kamu via WhatsApp.</p>
+      </div>
+
+      <div class="booking-container mt-8">
+        <BookingForm />
+      </div>
+    </Container>
+  </section>
+</Layout>
+
+<style>
+  .booking-page {
+    padding: 2.5rem 0 5rem;
+    min-height: calc(100vh - 72px);
+  }
+  .bg-neutral { background-color: var(--color-neutral-50); }
+  .text-center { text-align: center; }
+  .text-primary { color: var(--color-primary-600); margin-bottom: 0.75rem; }
+  .section-subtitle { font-size: var(--font-size-lg); color: var(--color-neutral-500); max-width: 600px; margin: 0 auto; }
+  .mt-8 { margin-top: var(--spacing-xl); }
+</style>

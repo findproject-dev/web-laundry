@@ -1,0 +1,757 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { pricingList, formatCurrency } from '../data/pricing';
+import { companyData } from '../data/company';
+
+// Data filters
+const fullServiceItems = pricingList.filter(p => p.serviceId === 'full-service');
+const satuanItems = pricingList.filter(p => p.serviceId === 'satuan');
+const selfServiceItems = pricingList.filter(p => p.serviceId === 'self-service');
+---
+
+<Layout title="Layanan Kami | FindFresh">
+  {/* 1. HERO (SPLIT LAYOUT) */}
+  <section class="page-hero section">
+    <Container>
+      <div class="split-layout">
+        <div class="hero-text">
+          <span class="eyebrow">Layanan FindFresh</span>
+          <h1 class="display-heading text-primary">Layanan Laundry yang Memahami Anda</h1>
+          <p class="hero-desc">Dari menyerahkan seluruh urusan cucian kepada tim profesional kami hingga mencuci mandiri secara fleksibel di mesin modern kami.</p>
+          <div class="hero-actions">
+            <Button variant="primary" size="lg" href="#full-service">Lihat Layanan</Button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&q=80&w=1200" alt="FindFresh Laundry Service" class="hero-image" />
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  {/* 2. SERVICE CATEGORY INTRO (ASYMMETRIC) */}
+  <section class="section bg-neutral">
+    <Container>
+      <div class="category-intro">
+        {/* Full Service - Large */}
+        <div class="intro-block intro-block--large">
+          <div class="intro-visual">
+            <img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&q=80&w=800" alt="Full Service Laundry" class="intro-image" />
+          </div>
+          <div class="intro-content">
+            <h2 class="intro-title">Full Service</h2>
+            <p class="intro-desc">Kami yang mencuci, mengeringkan, hingga menyetrika. Anda tinggal terima bersih dan rapi. Ideal untuk Anda yang sibuk dan menginginkan hasil sempurna.</p>
+            <div class="intro-action">
+              <a href="#full-service" class="text-link">Lihat Full Service →</a>
+            </div>
+          </div>
+        </div>
+        
+        {/* Self Service - Compact */}
+        <div class="intro-block intro-block--compact">
+          <div class="intro-content">
+            <h2 class="intro-title">Self Service</h2>
+            <p class="intro-desc">Mencuci mandiri menggunakan mesin komersial modern kami. Solusi cepat, hemat, dan privasi terjaga.</p>
+            <div class="intro-action">
+              <a href="#self-service" class="text-link">Lihat Self Service →</a>
+            </div>
+          </div>
+          <div class="intro-visual">
+             <img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&q=80&w=600" alt="Self Service Laundry" class="intro-image-small" />
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  {/* 3. FEATURED FULL SERVICE */}
+  <section id="full-service" class="section">
+    <Container>
+      <div class="split-layout">
+        <div class="split-visual">
+          <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&q=80&w=1000" alt="Premium Full Service Laundry" class="editorial-image" />
+        </div>
+        <div class="split-text">
+          <span class="eyebrow">Full Service</span>
+          <h2 class="section-title text-left">Laundry beres tanpa repot.</h2>
+          <p class="editorial-desc">Percayakan pakaian Anda pada tim profesional kami. Kami menangani setiap potong pakaian dengan standar kebersihan tertinggi, dari pencucian, pengeringan, hingga teknik penyetrikaan yang presisi.</p>
+          
+          <ul class="feature-list">
+            <li>
+              <Icon name="check-circle" size={24} class="text-primary" />
+              <span>Penanganan profesional</span>
+            </li>
+            <li>
+              <Icon name="check-circle" size={24} class="text-primary" />
+              <span>Deterjen premium berkualitas</span>
+            </li>
+            <li>
+              <Icon name="check-circle" size={24} class="text-primary" />
+              <span>Setrika uap rapi & aman</span>
+            </li>
+            <li>
+              <Icon name="check-circle" size={24} class="text-primary" />
+              <span>Pengemasan higienis</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  {/* 4. KILOAN SERVICES (SERVICE LIST) */}
+  <section class="section pt-0">
+    <Container size="md">
+      <div class="list-header">
+        <h3 class="list-title">KILOAN</h3>
+        <p class="list-subtitle">Laundry untuk pakaian sehari-hari.</p>
+      </div>
+      
+      <div class="service-list">
+        {fullServiceItems.map(item => (
+          <div class="service-row">
+            <div class="service-row__info">
+              <h4 class="service-row__name">{item.name}</h4>
+              <p class="service-row__desc">
+                {item.minQuantity ? <span class="badge-min">Min. {item.minQuantity} kg</span> : ''}
+                {item.description ? (item.minQuantity ? ` • ${item.description}` : item.description) : ''}
+              </p>
+            </div>
+            <div class="service-row__price">
+              <span class="price-val">{formatCurrency(item.price)}</span>
+              <span class="price-unit">/{item.unit}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  {/* 5. SPECIAL ITEM SERVICES (COMPACT GRID) */}
+  <section class="section bg-neutral">
+    <Container>
+      <div class="section-header">
+        <h2 class="section-title">Special Item Care</h2>
+        <p class="section-subtitle">Perawatan presisi untuk item berharga dan spesifik.</p>
+      </div>
+      
+      <div class="compact-catalog">
+        {satuanItems.map(item => (
+          <div class="catalog-item">
+            <h4 class="catalog-item__name">{item.name}</h4>
+            <div class="catalog-item__price-group">
+              {item.isStartingPrice && <span class="catalog-start">Mulai dari</span>}
+              <span class="catalog-price">{formatCurrency(item.price)}</span>
+              <span class="catalog-unit">/{item.unit}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  {/* 6. SELF SERVICE (SPLIT LAYOUT) */}
+  <section id="self-service" class="section">
+    <Container>
+      <div class="split-layout reverse">
+        <div class="split-text">
+          <span class="eyebrow">Self Service</span>
+          <h2 class="section-title text-left">Cuci sendiri, lebih fleksibel.</h2>
+          <p class="editorial-desc">Gunakan mesin laundry komersial canggih kami. Cocok bagi Anda yang memiliki jadwal padat namun ingin cucian cepat selesai dengan privasi terjaga sepenuhnya.</p>
+          
+          <div class="service-list minimal-list">
+             {selfServiceItems.map(item => (
+                <div class="service-row">
+                  <div class="service-row__info">
+                    <h4 class="service-row__name">{item.name}</h4>
+                  </div>
+                  <div class="service-row__price">
+                    <span class="price-val">{formatCurrency(item.price)}</span>
+                    <span class="price-unit">/{item.unit}</span>
+                  </div>
+                </div>
+             ))}
+          </div>
+          
+          <div class="editorial-action">
+            <Button variant="outline" href={`https://wa.me/${companyData.whatsapp.number}?text=Halo, saya ingin booking mesin Self Service`}>Booking Mesin</Button>
+          </div>
+        </div>
+        <div class="split-visual">
+          <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&q=80&w=1000" alt="Mesin Cuci Self Service" class="editorial-image" />
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  {/* 7. FULL SERVICE VS SELF SERVICE (EDITORIAL COLUMNS) */}
+  <section class="section bg-neutral">
+    <Container size="md">
+      <div class="editorial-comparison">
+        <div class="comparison-col">
+          <h3 class="comparison-title text-primary">FULL SERVICE</h3>
+          <p class="comparison-subtitle">Kami yang mengurus<br/>Anda tinggal terima bersih.</p>
+          <ul class="feature-list plain-list">
+            <li>✓ Pakaian dicuci oleh tim khusus</li>
+            <li>✓ Sudah termasuk setrika rapi</li>
+            <li>✓ Dikemas rapi siap masuk lemari</li>
+            <li>✓ Tanpa repot menunggu</li>
+          </ul>
+        </div>
+        
+        <div class="comparison-vs">VS</div>
+        
+        <div class="comparison-col">
+          <h3 class="comparison-title text-secondary">SELF SERVICE</h3>
+          <p class="comparison-subtitle">Anda yang mengoperasikan<br/>Mesin secara mandiri.</p>
+          <ul class="feature-list plain-list">
+            <li>✓ Selesai dalam 2 jam saja</li>
+            <li>✓ Privasi cucian terjamin 100%</li>
+            <li>✓ Waktu lebih fleksibel</li>
+            <li>✓ Lebih hemat dan praktis</li>
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  {/* 8. HOW TO CHOOSE (DECISION FLOW) */}
+  <section class="section">
+    <Container size="md">
+      <div class="section-header">
+        <h2 class="section-title">Bagaimana Memilih Layanan?</h2>
+      </div>
+      
+      <div class="decision-flow">
+         <div class="decision-item">
+            <p class="question">Punya pakaian harian bertumpuk?</p>
+            <div class="arrow">↓</div>
+            <h4 class="answer">KILOAN</h4>
+         </div>
+         <div class="decision-item">
+            <p class="question">Punya sepatu, jas, atau bed cover?</p>
+            <div class="arrow">↓</div>
+            <h4 class="answer">SATUAN</h4>
+         </div>
+         <div class="decision-item">
+            <p class="question">Ingin hemat & cepat selesai?</p>
+            <div class="arrow">↓</div>
+            <h4 class="answer">SELF SERVICE</h4>
+         </div>
+      </div>
+    </Container>
+  </section>
+
+  {/* 9. FINAL CTA */}
+  <section class="section bg-neutral text-center">
+    <Container>
+      <div class="final-cta">
+        <h2 class="final-cta__title">Sudah Menentukan Pilihan?</h2>
+        <p class="final-cta__desc">Hubungi kami sekarang untuk booking mesin atau memesan layanan pickup.</p>
+        <div class="final-cta__actions">
+          <Button variant="primary" size="lg" href="/pricing">Lihat Daftar Harga Penuh</Button>
+          <Button variant="outline" size="lg" href={`https://wa.me/${companyData.whatsapp.number}`}>Hubungi WhatsApp</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Layout>
+
+<style>
+  /* --- GLOBAL RESETS & FOUNDATION --- */
+  h1, h2, h3, h4, p {
+    margin: 0;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+  @media (min-width: 768px) {
+    .section { padding: 80px 0; }
+  }
+  @media (min-width: 1024px) {
+    .section { padding: 112px 0; }
+  }
+
+  .pt-0 { padding-top: 0 !important; }
+  .bg-neutral { background-color: var(--color-neutral-100); }
+  .text-primary { color: var(--color-primary-600); }
+  .text-secondary { color: var(--color-secondary-600); }
+  .text-left { text-align: left !important; }
+
+  /* --- TYPOGRAPHY --- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    background-color: var(--color-primary-50);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-700);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  
+  .display-heading {
+    font-size: var(--font-size-4xl);
+    line-height: 1.1;
+  }
+  @media (min-width: 768px) {
+    .display-heading { font-size: 3rem; }
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    max-width: 720px;
+    margin: 0 auto 48px;
+  }
+  @media (min-width: 768px) {
+    .section-header { margin-bottom: 64px; }
+  }
+  
+  .section-title {
+    font-size: var(--font-size-3xl);
+    line-height: 1.2;
+    color: var(--color-neutral-900);
+  }
+  .section-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-neutral-600);
+  }
+
+  /* --- EDITORIAL LAYOUT UTILITIES --- */
+  .split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .split-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+    .split-layout.reverse .split-visual {
+      order: -1;
+    }
+  }
+  
+  .split-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  
+  .editorial-desc {
+    font-size: var(--font-size-lg);
+    color: var(--color-neutral-600);
+    line-height: 1.6;
+  }
+  
+  .editorial-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    aspect-ratio: 4/5;
+  }
+  @media (min-width: 768px) {
+    .editorial-image { aspect-ratio: 3/4; }
+  }
+  
+  .editorial-action {
+    margin-top: 16px;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-600);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--transition-fast);
+  }
+  .text-link:hover {
+    border-color: var(--color-primary-600);
+  }
+
+  /* --- FEATURE LISTS --- */
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+  }
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-neutral-900);
+  }
+  
+  .plain-list li {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-neutral-700);
+    gap: 8px;
+  }
+
+  /* --- 1. HERO --- */
+  .page-hero {
+    padding-top: 48px;
+  }
+  @media (min-width: 1024px) {
+    .page-hero { padding-top: 64px; }
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .hero-desc {
+    font-size: var(--font-size-xl);
+    color: var(--color-neutral-600);
+    line-height: 1.6;
+  }
+  .hero-actions {
+    margin-top: 16px;
+  }
+  .hero-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    aspect-ratio: 1/1;
+  }
+  @media (min-width: 1024px) {
+    .hero-image { aspect-ratio: 4/3; }
+  }
+
+  /* --- 2. CATEGORY INTRO --- */
+  .category-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  @media (min-width: 1024px) {
+    .category-intro {
+      grid-template-columns: 3fr 2fr;
+      gap: 64px;
+      align-items: start;
+    }
+  }
+  
+  .intro-block {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .intro-block--large .intro-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+  .intro-block--compact .intro-image-small {
+    width: 100%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+  
+  .intro-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .intro-title {
+    font-size: var(--font-size-3xl);
+    color: var(--color-neutral-900);
+  }
+  .intro-desc {
+    font-size: var(--font-size-lg);
+    color: var(--color-neutral-600);
+    line-height: 1.6;
+  }
+  .intro-action {
+    margin-top: 8px;
+  }
+
+  /* --- 4. SERVICE LIST (KILOAN) --- */
+  .list-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--color-neutral-900);
+  }
+  .list-title {
+    font-size: var(--font-size-2xl);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .list-subtitle {
+    color: var(--color-neutral-600);
+  }
+  
+  .service-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .minimal-list {
+    width: 100%;
+    border-top: 2px solid var(--color-neutral-900);
+  }
+  .service-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--color-neutral-200);
+    transition: padding-left var(--transition-fast), background-color var(--transition-fast);
+  }
+  @media (min-width: 640px) {
+    .service-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+  .service-row:hover {
+    background-color: var(--color-neutral-50);
+  }
+  
+  .service-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .service-row__name {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-medium);
+  }
+  .service-row__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-600);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badge-min {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    background-color: var(--color-secondary-50);
+    color: var(--color-secondary-700);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+  }
+  
+  .service-row__price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .price-val {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+  }
+  .price-unit {
+    color: var(--color-neutral-500);
+    font-size: var(--font-size-sm);
+  }
+
+  /* --- 5. COMPACT CATALOG (SATUAN) --- */
+  .compact-catalog {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+  @media (min-width: 768px) {
+    .compact-catalog {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px 24px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .compact-catalog {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 56px 32px;
+    }
+  }
+  
+  .catalog-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 16px;
+    border-left: 2px solid var(--color-primary-300);
+  }
+  .catalog-item__name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-neutral-900);
+  }
+  .catalog-item__price-group {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .catalog-start {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    background-color: var(--color-neutral-100);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    color: var(--color-neutral-600);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+  }
+  .catalog-price {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-600);
+  }
+  .catalog-unit {
+    font-size: var(--font-size-xs);
+    color: var(--color-neutral-500);
+  }
+
+  /* --- 7. EDITORIAL COMPARISON --- */
+  .editorial-comparison {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    position: relative;
+  }
+  @media (min-width: 768px) {
+    .editorial-comparison {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 64px;
+    }
+  }
+  
+  .comparison-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .comparison-title {
+    font-size: var(--font-size-2xl);
+    letter-spacing: 0.05em;
+  }
+  .comparison-subtitle {
+    font-size: var(--font-size-xl);
+    color: var(--color-neutral-900);
+    line-height: 1.4;
+    font-weight: var(--font-weight-medium);
+  }
+  
+  .comparison-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: serif;
+    font-style: italic;
+    font-size: var(--font-size-3xl);
+    color: var(--color-neutral-400);
+  }
+  @media (min-width: 768px) {
+    .comparison-vs {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  /* --- 8. DECISION FLOW --- */
+  .decision-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .decision-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .decision-item .question {
+    font-size: var(--font-size-xl);
+    color: var(--color-neutral-600);
+  }
+  .decision-item .arrow {
+    color: var(--color-neutral-300);
+    font-size: var(--font-size-2xl);
+  }
+  .decision-item .answer {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-600);
+    letter-spacing: 0.05em;
+  }
+
+  /* --- 9. FINAL CTA --- */
+  .final-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .final-cta__title {
+    font-size: var(--font-size-3xl);
+  }
+  .final-cta__desc {
+    font-size: var(--font-size-lg);
+    opacity: 0.9;
+    margin-top: 16px;
+    margin-bottom: 40px;
+  }
+  .final-cta__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+  @media (min-width: 480px) {
+    .final-cta__actions {
+      flex-direction: row;
+      justify-content: center;
+      width: auto;
+    }
+  }
+</style>
+

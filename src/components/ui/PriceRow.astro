@@ -1,0 +1,101 @@
+---
+import { formatCurrency } from '../../data/pricing';
+import Badge from './Badge.astro';
+
+interface Props {
+  name: string;
+  description?: string;
+  price: number;
+  unit: string;
+  minimum?: number;
+  isPopular?: boolean;
+}
+
+const { name, description, price, unit, minimum, isPopular } = Astro.props;
+---
+
+<div class="price-row">
+  <div class="price-row__left">
+    <h4 class="price-row__name">
+      {name}
+      {isPopular && <Badge variant="accent" class="ml-2">Paling Dicari</Badge>}
+    </h4>
+    {minimum && <p class="price-row__info">Min. {minimum} {unit === 'kg' ? 'kg' : 'item'}</p>}
+    {!minimum && description && <p class="price-row__info">{description}</p>}
+  </div>
+  <div class="price-row__right">
+    <span class="price-val">{formatCurrency(price)}</span>
+    <span class="price-unit">/ {unit}</span>
+  </div>
+</div>
+
+<style>
+  .price-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--spacing-4);
+    padding: var(--spacing-5) var(--spacing-4); /* 20px 16px */
+    border-bottom: 1px solid var(--color-neutral-200);
+  }
+  
+  .price-row:last-child {
+    border-bottom: none;
+  }
+  
+  @media (min-width: 768px) {
+    .price-row {
+      padding: var(--spacing-6) var(--spacing-6); /* 24px 24px */
+    }
+  }
+
+  .price-row__left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  .price-row__name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-900);
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .price-row__info {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-600);
+    margin: 0;
+  }
+
+  .price-row__right {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-1);
+    white-space: nowrap; /* PREVENTS AWKWARD WRAPPING */
+    text-align: right;
+  }
+
+  .price-val {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+  }
+
+  @media (min-width: 640px) {
+    .price-val {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  .price-unit {
+    font-size: var(--font-size-sm);
+    color: var(--color-neutral-500);
+  }
+  
+  .ml-2 {
+    margin-left: var(--spacing-2);
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import { formatCurrency } from '../../data/pricing';
+
+interface Props {
+  name: string;
+  price: number;
+  unit: string;
+  isStartingPrice?: boolean;
+}
+
+const { name, price, unit, isStartingPrice } = Astro.props;
+---
+
+<div class="catalog-item">
+  <span class="catalog-item__name">{name}</span>
+  <div class="catalog-item__price-group">
+    {isStartingPrice && <span class="catalog-item__start">Mulai</span>}
+    <span class="catalog-item__price">{formatCurrency(price)}</span>
+    <span class="catalog-item__unit">/ {unit}</span>
+  </div>
+</div>
+
+<style>
+  .catalog-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-4) 0;
+    border-bottom: 1px dashed var(--color-neutral-200);
+    gap: var(--spacing-4);
+  }
+  
+  @media (min-width: 768px) {
+    .catalog-item {
+      padding: var(--spacing-4) var(--spacing-6);
+    }
+  }
+
+  .catalog-item__name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-900);
+  }
+
+  .catalog-item__price-group {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-1);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .catalog-item__start {
+    font-size: var(--font-size-xs);
+    color: var(--color-neutral-500);
+  }
+
+  .catalog-item__price {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-600);
+  }
+
+  .catalog-item__unit {
+    font-size: var(--font-size-xs);
+    color: var(--color-neutral-500);
+  }
+</style>

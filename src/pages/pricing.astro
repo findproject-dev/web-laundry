@@ -1,0 +1,486 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Calculator from '../components/ui/Calculator.astro';
+import PriceRow from '../components/ui/PriceRow.astro';
+import CatalogItem from '../components/ui/CatalogItem.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { pricingList, formatCurrency } from '../data/pricing';
+import { companyData } from '../data/company';
+
+// Data preparation
+const kiloanItems = pricingList.filter(p => p.serviceId === 'full-service');
+const satuanItems = pricingList.filter(p => p.serviceId === 'satuan');
+const selfServiceItems = pricingList.filter(p => p.serviceId === 'self-service');
+---
+
+<Layout title="Harga & Estimasi | FindFresh">
+  <Container>
+    {/* SECTION 01: HERO */}
+    <section class="section-hero">
+      <div class="inner-w-narrow mx-auto text-center flex-col-center">
+        <span class="eyebrow">PRICE & ESTIMATOR</span>
+        <h1 class="display-heading text-neutral-900 mb-4">Hitung Estimasi Laundry Anda</h1>
+        <p class="text-lg text-neutral-600 mb-8">
+          Masukkan layanan dan jumlah cucian untuk melihat perkiraan biaya sebelum booking.
+        </p>
+      </div>
+    </section>
+
+    {/* SECTION 02: PRICE ESTIMATOR */}
+    <section id="estimator" class="section-calculator">
+      <div class="inner-w-wide mx-auto">
+        <Calculator />
+      </div>
+    </section>
+
+    {/* SECTION 03: PRICE LIST HEADER & NAV */}
+    <section id="pricelist" class="section-pricelist-intro pt-12 pb-4">
+      <div class="inner-w-medium mx-auto text-center flex-col-center gap-4">
+        <h2 class="text-3xl font-bold text-neutral-900 leading-tight">Daftar Harga FindFresh</h2>
+        <p class="text-lg text-neutral-600">Gunakan daftar harga ini untuk melihat seluruh layanan yang tersedia sebagai referensi Anda.</p>
+      </div>
+    </section>
+
+    <div class="nav-switcher">
+      <div class="inner-w-narrow mx-auto flex-center gap-4">
+        <a href="#kiloan" class="switcher-link">KILOAN</a>
+        <a href="#satuan" class="switcher-link">SATUAN</a>
+        <a href="#self-service" class="switcher-link">SELF SERVICE</a>
+      </div>
+    </div>
+
+    {/* SECTION 04: KILOAN PRICE LIST */}
+    <section id="kiloan" class="section-pricing">
+      <div class="inner-w-wide mx-auto">
+        <div class="pricing-container">
+          <SectionHeader title="KILOAN" subtitle="Pakaian sehari-hari" />
+          <div class="pricing-list">
+            {kiloanItems.map((item) => (
+              <PriceRow 
+                name={item.name}
+                description={item.description}
+                price={item.price}
+                unit={item.unit}
+                minimum={item.minQuantity}
+                isPopular={item.id === 'p-cuci-setrika'}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* SECTION 05: SATUAN PRICE LIST */}
+    <section id="satuan" class="section-pricing bleed-bg bg-neutral-50">
+      <div class="inner-w-wide mx-auto">
+        <SectionHeader title="SATUAN" subtitle="Untuk item khusus yang dihitung per buah." />
+        <div class="catalog-grid mt-8">
+          {satuanItems.map((item) => (
+            <CatalogItem 
+              name={item.name}
+              price={item.price}
+              unit={item.unit}
+              isStartingPrice={item.isStartingPrice}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* SECTION 06: SELF SERVICE */}
+    <section id="self-service" class="section-split">
+      <div class="inner-w-wide mx-auto">
+        <div class="split-layout">
+          <div class="split-content flex-col gap-6">
+            <div class="split-header flex-col gap-3">
+              <h2 class="text-xl font-bold text-secondary-600 tracking-wide uppercase">SELF SERVICE</h2>
+              <p class="text-3xl font-semibold text-neutral-900 leading-tight">Cuci sendiri, lebih fleksibel.</p>
+              <p class="text-base text-neutral-600">Anda menggunakan mesin sendiri. Solusi cepat, hemat, dan privasi terjaga.</p>
+            </div>
+            <div class="pricing-container pricing-container--transparent mt-4">
+              <div class="pricing-list">
+                {selfServiceItems.map((item) => (
+                  <PriceRow 
+                    name={item.name}
+                    description={item.description}
+                    price={item.price}
+                    unit={item.unit}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div class="split-visual">
+            <img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&q=80&w=800" alt="Fasilitas Mesin Self Service" class="split-image" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* SECTION 07: SERVICE COMPARISON */}
+    <section class="section-comparison bleed-bg bg-neutral-50">
+      <div class="inner-w-medium mx-auto">
+        <div class="comparison-grid">
+          <div class="comparison-col flex-col gap-4">
+            <h3 class="text-xl font-bold text-neutral-900 tracking-wide uppercase">FULL SERVICE</h3>
+            <p class="text-base font-semibold text-neutral-700">Kami menangani proses laundry.</p>
+            <ul class="comparison-list flex-col gap-3">
+              <li class="text-base text-neutral-600">✓ Tidak perlu mengoperasikan mesin</li>
+              <li class="text-base text-neutral-600">✓ Cocok untuk yang ingin praktis</li>
+              <li class="text-base text-neutral-600">✓ Bisa menggunakan pickup</li>
+            </ul>
+          </div>
+          <div class="comparison-col flex-col gap-4">
+            <h3 class="text-xl font-bold text-neutral-900 tracking-wide uppercase">SELF SERVICE</h3>
+            <p class="text-base font-semibold text-neutral-700">Anda menggunakan mesin sendiri.</p>
+            <ul class="comparison-list flex-col gap-3">
+              <li class="text-base text-neutral-600">✓ Lebih fleksibel</li>
+              <li class="text-base text-neutral-600">✓ Anda mengatur proses sendiri</li>
+              <li class="text-base text-neutral-600">✓ Cocok untuk yang ingin mencuci sendiri</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* SECTION 08: IMPORTANT INFORMATION */}
+    <section class="section-info">
+      <div class="inner-w-medium mx-auto">
+        <div class="info-block flex-col gap-6">
+          <h3 class="text-xl font-bold text-neutral-900 tracking-wide uppercase">Pickup & Delivery</h3>
+          <p class="text-base text-neutral-600 leading-relaxed">
+            Gratis antar jemput dalam radius tertentu dari outlet kami. Metode pengiriman dan biaya tambahan (jika di luar radius) akan dikonfirmasi oleh tim kami setelah Anda melakukan booking.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {/* SECTION 08.5: TRUST SECTION */}
+    <section class="section-trust">
+      <div class="inner-w-wide mx-auto">
+        <div class="trust-container flex-col-center text-center gap-6">
+          <div class="trust-header">
+            <h2 class="text-2xl font-bold text-neutral-900 mb-2">Kenapa Memilih FindFresh?</h2>
+            <p class="text-neutral-600 max-w-2xl mx-auto">Standar operasional kami memastikan setiap pakaian ditangani dengan aman dan profesional.</p>
+          </div>
+          
+          <div class="trust-grid mt-4">
+            <div class="trust-item flex-col-center text-center gap-3">
+              <div class="trust-icon text-primary-500">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h4 class="font-bold text-neutral-900">Harga Transparan</h4>
+              <p class="text-sm text-neutral-600">Estimasi jelas sebelum booking, tanpa biaya tersembunyi yang mengejutkan.</p>
+            </div>
+            
+            <div class="trust-item flex-col-center text-center gap-3">
+              <div class="trust-icon text-primary-500">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <h4 class="font-bold text-neutral-900">Penanganan Profesional</h4>
+              <p class="text-sm text-neutral-600">Proses pencucian disesuaikan dengan jenis bahan untuk menjaga kualitas pakaian.</p>
+            </div>
+            
+            <div class="trust-item flex-col-center text-center gap-3">
+              <div class="trust-icon text-primary-500">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </div>
+              <h4 class="font-bold text-neutral-900">Sistem Terstruktur</h4>
+              <p class="text-sm text-neutral-600">Alur kerja digital memastikan pesanan Anda tercatat dan terpantau dengan rapi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* SECTION 09: FINAL CTA */}
+    <section class="section-cta bleed-bg bg-neutral-50">
+      <div class="inner-w-narrow mx-auto text-center flex-col-center gap-6">
+        <h2 class="text-3xl font-bold text-neutral-900 leading-tight">Sudah tahu layanan yang Anda butuhkan?</h2>
+        <p class="text-lg text-neutral-600">Gunakan estimator di atas, atau langsung booking laundry sekarang dan kami bantu proses selanjutnya.</p>
+        <div class="cta-actions flex-col sm-flex-row gap-4 justify-center w-full">
+          <Button variant="primary" size="lg" href="/booking">Booking Laundry</Button>
+        </div>
+      </div>
+    </section>
+  </Container>
+</Layout>
+
+<style is:global>
+  /* ==========================================================================
+     LAYOUT SYSTEM
+     ========================================================================== */
+  .inner-w-narrow { max-width: 640px; }
+  .inner-w-medium { max-width: 800px; }
+  .inner-w-wide { max-width: 1024px; }
+  
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .text-center { text-align: center; }
+  
+  /* Flex Utilities */
+  .flex-col { display: flex; flex-direction: column; }
+  .flex-col-center { display: flex; flex-direction: column; align-items: center; }
+  .flex-center { display: flex; align-items: center; justify-content: center; }
+  .justify-center { justify-content: center; }
+  .w-full { width: 100%; }
+  
+  /* Gaps */
+  .gap-2 { gap: var(--spacing-2); }
+  .gap-3 { gap: var(--spacing-3); }
+  .gap-4 { gap: var(--spacing-4); }
+  .gap-6 { gap: var(--spacing-6); }
+  
+  /* Margins & Padding */
+  .mb-4 { margin-bottom: var(--spacing-4); }
+  .mb-8 { margin-bottom: var(--spacing-8); }
+  .mb-10 { margin-bottom: var(--spacing-10); }
+  .mt-4 { margin-top: var(--spacing-4); }
+  .mt-8 { margin-top: var(--spacing-8); }
+  .pt-12 { padding-top: var(--spacing-12); }
+  .pb-4 { padding-bottom: var(--spacing-4); }
+  
+  @media (min-width: 640px) {
+    .sm-flex-row { flex-direction: row; }
+  }
+
+  /* Typography Utilities */
+  .text-base { font-size: var(--font-size-base); }
+  .text-lg { font-size: var(--font-size-lg); }
+  .text-xl { font-size: var(--font-size-xl); }
+  .text-2xl { font-size: var(--font-size-2xl); }
+  .text-3xl { font-size: var(--font-size-3xl); }
+  
+  .font-normal { font-weight: var(--font-weight-regular); }
+  .font-semibold { font-weight: var(--font-weight-semibold); }
+  .font-bold { font-weight: var(--font-weight-bold); }
+  
+  .text-neutral-500 { color: var(--color-neutral-500); }
+  .text-neutral-600 { color: var(--color-neutral-600); }
+  .text-neutral-700 { color: var(--color-neutral-700); }
+  .text-neutral-900 { color: var(--color-neutral-900); }
+  .text-primary-600 { color: var(--color-primary-600); }
+  .text-secondary-600 { color: var(--color-secondary-600); }
+  
+  .tracking-wide { letter-spacing: 0.05em; }
+  .uppercase { text-transform: uppercase; }
+  .leading-tight { line-height: 1.2; }
+  .leading-relaxed { line-height: 1.6; }
+  
+  /* ==========================================================================
+     SECTION SPACING
+     ========================================================================== */
+  .section-hero { padding: 40px 0 24px; }
+  
+  .section-calculator,
+  .section-pricing, 
+  .section-split, 
+  .section-comparison, 
+  .section-info, 
+  .section-cta { 
+    padding: var(--spacing-12) 0; /* 48px mobile approx */
+  }
+  
+  @media (min-width: 768px) {
+    .section-hero { padding: 56px 0 32px; }
+    .section-calculator,
+    .section-pricing, 
+    .section-split, 
+    .section-comparison, 
+    .section-info, 
+    .section-cta { 
+      padding: 72px 0; 
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .section-hero { padding: 64px 0 40px; }
+    .section-calculator,
+    .section-pricing, 
+    .section-split, 
+    .section-comparison, 
+    .section-info, 
+    .section-cta { 
+      padding: 96px 0; 
+    }
+  }
+
+  /* Bleed Background Hack (requires body { overflow-x: hidden } which was added to global.css) */
+  .bleed-bg {
+    position: relative;
+    background-color: var(--color-neutral-50);
+  }
+  .bleed-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    background-color: inherit;
+    z-index: -1;
+  }
+
+  /* ==========================================================================
+     COMPONENTS
+     ========================================================================== */
+  
+  /* Eyebrow */
+  .eyebrow {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-4);
+  }
+
+  /* Navigation Switcher */
+  .nav-switcher {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: var(--spacing-4) 0;
+  }
+  .nav-switcher::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-neutral-200);
+    z-index: -1;
+  }
+  .switcher-link {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-600);
+    text-decoration: none;
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .switcher-link:hover {
+    color: var(--color-primary-600);
+    background-color: var(--color-primary-50);
+  }
+
+  /* Pricing Container Box */
+  .pricing-container {
+    background: var(--color-neutral-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6) var(--spacing-4); /* 24px 16px */
+  }
+  .pricing-container--transparent {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  @media (min-width: 768px) {
+    .pricing-container { 
+      padding: var(--spacing-10) var(--spacing-8); /* 40px 32px */
+    }
+  }
+  @media (min-width: 1024px) {
+    .pricing-container { 
+      padding: var(--spacing-12); /* 48px */
+    }
+  }
+
+  /* Catalog Grid (Satuan) */
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: var(--spacing-12);
+  }
+  @media (min-width: 768px) {
+    .catalog-grid { 
+      grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    }
+  }
+
+  /* Split Layout */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-10);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .split-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-16); /* 64px */
+    }
+  }
+  .split-visual {
+    width: 100%;
+    height: 100%;
+  }
+  .split-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Comparisons */
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-10);
+  }
+  @media (min-width: 768px) {
+    .comparison-grid { 
+      grid-template-columns: 1fr 1fr; 
+      gap: var(--spacing-16); 
+    }
+  }
+  .comparison-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Info Block */
+  .info-block {
+    background: var(--color-neutral-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-8) var(--spacing-6);
+    text-align: center;
+  }
+  /* ==========================================================================
+     TRUST SECTION
+     ========================================================================== */
+  .section-trust {
+    padding-top: var(--spacing-8);
+    padding-bottom: var(--spacing-16);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+  }
+  @media (min-width: 768px) {
+    .trust-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .trust-item {
+    padding: var(--spacing-6);
+    background: var(--color-neutral-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-neutral-200);
+    box-shadow: var(--shadow-sm);
+  }
+</style>

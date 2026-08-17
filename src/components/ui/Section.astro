@@ -1,0 +1,39 @@
+---
+interface Props {
+  class?: string;
+  id?: string;
+  background?: 'white' | 'neutral' | 'primary-light';
+}
+
+const { 
+  class: className = '',
+  id,
+  background = 'white'
+} = Astro.props;
+
+const bgClass = background === 'neutral' ? 'bg-neutral' : 
+                background === 'primary-light' ? 'bg-primary-light' : 
+                'bg-white';
+---
+
+<section id={id} class:list={['section', bgClass, className]}>
+  <slot />
+</section>
+
+<style>
+  .section {
+    padding: var(--spacing-2xl) 0; /* Standard section padding, 48px */
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding: var(--spacing-3xl) 0; /* 64px */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding: var(--spacing-4xl) 0; /* 96px */
+    }
+  }
+</style>
