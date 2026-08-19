@@ -3,16 +3,27 @@ import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
 import Accordion from '../components/ui/Accordion.astro';
 import Button from '../components/ui/Button.astro';
-import Icon from '../components/ui/Icon.astro';
+import { pricingList, formatCurrency } from '../data/pricing';
+
+// Safely extract canonical pricing
+const getPrice = (id: string) => {
+  const item = pricingList.find(p => p.id === id);
+  return item ? formatCurrency(item.price) : '';
+};
+
+const priceKering = getPrice('p-cuci-kering');
+const priceSetrika = getPrice('p-cuci-setrika');
+const priceJustSetrika = getPrice('p-setrika');
 ---
 
 <Layout title="FAQ - Pertanyaan Umum">
-  <section class="faq-hero bg-primary-light">
+  <section class="faq-hero bg-primary-light bleed-bg">
     <Container size="md">
-      <div class="faq-hero__inner">
-        <h1 class="display-heading text-primary">Pertanyaan Umum (FAQ)</h1>
+      <div class="faq-hero__inner text-center">
+        <span class="eyebrow">PERTANYAAN UMUM</span>
+        <h1 class="display-heading text-neutral-900 mb-4">Frequently Asked Questions</h1>
         <p class="faq-hero__desc">
-          Temukan jawaban cepat untuk pertanyaan yang paling sering diajukan seputar layanan FindFresh.
+          Semua yang perlu Anda ketahui sebelum menggunakan layanan FindFresh. Jika Anda tidak menemukan jawaban yang dicari, silakan hubungi tim kami.
         </p>
       </div>
     </Container>
@@ -21,76 +32,73 @@ import Icon from '../components/ui/Icon.astro';
   <section class="faq-section">
     <Container size="md">
       
-      <!-- Category 1: Layanan -->
-      <div class="faq-category">
-        <h2 class="faq-category__title"><Icon name="list" size={28} class="mr-2 inline" /> Layanan</h2>
+      <!-- Kategori 1: Layanan Utama -->
+      <div class="faq-group">
+        <h2 class="faq-category__title">01. Layanan Utama</h2>
         <div class="faq-list">
           <Accordion question="Apa bedanya Full Service dan Self Service?">
-            <strong>Full Service:</strong> Tim kami yang mencuci, mengeringkan, dan menyetrika pakaian Anda hingga bersih dan rapi (Terima beres).<br/><br/>
-            <strong>Self Service:</strong> Anda menyewa mesin modern kami untuk mencuci dan mengeringkan pakaian Anda sendiri dengan cepat dan mandiri.
+            <p><strong>Full Service</strong> adalah layanan "terima beres" di mana tim kami menangani seluruh proses dari pencucian, pengeringan, hingga penyetrikaan pakaian Anda.</p>
+            <p class="mt-3"><strong>Self Service</strong> adalah layanan mandiri. Anda menyewa mesin modern kami untuk memproses pakaian Anda sendiri. Solusi cepat (selesai dalam ~90 menit) yang sangat menjaga privasi pakaian Anda.</p>
           </Accordion>
-          <Accordion question="Apa itu laundry kiloan?">
-            Laundry kiloan adalah layanan di mana tarif dihitung berdasarkan total berat pakaian (per kilogram). Ini sangat cocok untuk pakaian harian dalam jumlah banyak seperti kaos, kemeja santai, celana panjang, dan pakaian dalam.
+          <Accordion question="Apa itu layanan Kiloan dan Satuan?">
+            <p>Layanan <strong>Kiloan</strong> tarifnya dihitung berdasarkan berat total (per kilogram). Ini paling cocok untuk pakaian harian dalam jumlah banyak seperti kaos, kemeja santai, celana panjang, dan pakaian dalam.</p>
+            <p class="mt-3">Layanan <strong>Satuan</strong> tarifnya dihitung per potong barang karena membutuhkan mesin atau teknik pencucian khusus. Cocok untuk barang premium seperti jas, gaun, sepatu, bed cover, helm, atau karpet.</p>
           </Accordion>
-          <Accordion question="Apa itu laundry satuan?">
-            Laundry satuan adalah layanan perawatan khusus di mana tarif dihitung per potong barang. Layanan ini ditujukan untuk barang yang butuh penanganan spesifik agar tidak rusak, seperti Jas, Gaun, Sepatu, Karpet, Bed Cover, atau Helm.
-          </Accordion>
-          <Accordion question="Barang apa saja yang bisa dicuci?">
-            Kami mencuci hampir semua pakaian harian dan barang khusus rumah tangga. Mulai dari kemeja, celana, sprei, selimut, bed cover, tas, sepatu, seragam, boneka, jas, gorden, hingga karpet dan helm.
+          <Accordion question="Apakah ada barang yang tidak bisa dicuci?">
+            <p>Kami melayani hampir seluruh jenis pakaian harian dan linen rumah tangga. Namun, mohon informasikan kepada kami jika terdapat noda khusus (tinta, darah, cat) atau bahan rapuh (sutra, kulit asli) sebelum diproses, agar tim kami dapat memastikan apakah noda tersebut masih bisa ditangani secara aman.</p>
           </Accordion>
         </div>
       </div>
 
-      <!-- Category 2: Harga -->
-      <div class="faq-category">
-        <h2 class="faq-category__title"><Icon name="tag" size={28} class="mr-2 inline" /> Harga</h2>
+      <!-- Kategori 2: Harga & Ketentuan -->
+      <div class="faq-group">
+        <h2 class="faq-category__title">02. Harga & Ketentuan</h2>
         <div class="faq-list">
-          <Accordion question="Berapa harga laundry kiloan?">
-            Harga laundry kiloan bervariasi tergantung paket. Cuci Kering seharga Rp8.000/kg, Cuci Setrika seharga Rp11.000/kg, dan jika hanya Setrika seharga Rp6.000/kg.
+          <Accordion question="Berapa harga layanan laundry kiloan?">
+            <p>Tarif layanan kiloan (Full Service) kami adalah:</p>
+            <ul class="bullet-list">
+              <li><strong>Cuci Kering:</strong> {priceKering}/kg</li>
+              <li><strong>Cuci Setrika:</strong> {priceSetrika}/kg</li>
+              <li><strong>Hanya Setrika:</strong> {priceJustSetrika}/kg</li>
+            </ul>
           </Accordion>
-          <Accordion question="Apakah ada minimum berat?">
-            Ya, khusus untuk layanan kiloan (Full Service), terdapat minimum order sebesar <strong>3 kg</strong>. Anda tetap dapat memasukkan cucian di bawah 3 kg, namun harga akan tetap dihitung senilai 3 kg.
+          <Accordion question="Apakah ada minimum berat untuk laundry kiloan?">
+            <p>Ya, terdapat minimum pemesanan sebesar <strong>3 kg</strong> untuk seluruh layanan kiloan. Jika berat aktual cucian Anda di bawah 3 kg (misalnya hanya 1.5 kg), biaya akan tetap dihitung senilai 3 kg.</p>
           </Accordion>
-          <Accordion question="Apakah harga satuan berbeda?">
-            Ya, karena material dan teknik pencuciannya berbeda, harga satuan ditetapkan per item (Mulai dari Rp18.000 untuk Sprei hingga Rp35.000 untuk Jas/Sepatu). Harga menyesuaikan dengan tingkat kesulitan dan ukuran barang.
-          </Accordion>
-          <Accordion question="Apakah harga di kalkulator adalah harga final?">
-            Harga yang tampil pada kalkulator website merupakan <strong>estimasi</strong>. Harga akhir dapat disesuaikan setelah tim kami melakukan pemeriksaan fisik terhadap barang Anda di outlet (misal: noda berat, ukuran aktual karpet, dll).
+          <Accordion question="Apakah harga yang tertera di website sudah pasti final?">
+            <p>Harga pada daftar dan Kalkulator Estimasi di website adalah harga acuan standar. Harga final akan dipastikan ketika tim kami memeriksa kondisi dan menimbang cucian Anda secara langsung di outlet, terutama untuk barang satuan yang harganya menyesuaikan dengan ukuran dan tingkat kesulitan.</p>
           </Accordion>
         </div>
       </div>
 
-      <!-- Category 3: Pickup -->
-      <div class="faq-category">
-        <h2 class="faq-category__title"><Icon name="truck" size={28} class="mr-2 inline" /> Pickup & Delivery</h2>
+      <!-- Kategori 3: Pickup & Delivery -->
+      <div class="faq-group">
+        <h2 class="faq-category__title">03. Pickup & Delivery</h2>
         <div class="faq-list">
-          <Accordion question="Apakah tersedia pickup?">
-            Tentu. Kami menyediakan layanan antar-jemput (Pickup & Delivery) langsung ke rumah atau kos Anda agar Anda tidak perlu repot keluar.
+          <Accordion question="Apakah tersedia layanan penjemputan (pickup)?">
+            <p>Tentu. Kami memiliki fasilitas Pickup & Delivery yang dirancang agar Anda tidak perlu repot keluar rumah membawa cucian kotor.</p>
           </Accordion>
-          <Accordion question="Apakah pickup gratis?">
-            Ya! Layanan Pickup & Delivery kami berikan secara <strong>GRATIS</strong> untuk area dalam radius 3 km dari lokasi outlet FindFresh.
+          <Accordion question="Apakah layanan pickup dikenakan biaya?">
+            <p>Layanan Pickup & Delivery kami berikan secara <strong>GRATIS</strong> khusus untuk alamat yang berada dalam radius <strong>3 km</strong> dari lokasi outlet FindFresh terdekat.</p>
           </Accordion>
-          <Accordion question="Berapa radius pickup?">
-            Jangkauan gratis kami adalah 3 km. Di luar radius tersebut, mungkin akan dikenakan biaya tambahan operasional sesuai kesepakatan saat konfirmasi.
-          </Accordion>
-          <Accordion question="Bagaimana cara melakukan pickup?">
-            Sangat mudah. Anda cukup mengakses halaman <a href="/booking">Booking</a>, isi detail pesanan, pilih metode pengiriman "Pickup & Delivery", dan sertakan alamat lengkap. Kurir kami akan segera menjemput pesanan Anda setelah dikonfirmasi via WhatsApp.
+          <Accordion question="Bagaimana jika alamat saya lebih dari 3 km?">
+            <p>Kami tetap bisa menjemput pesanan Anda! Akan ada tambahan biaya operasional pengiriman yang dihitung secara adil berdasarkan jarak aktual. Biaya ini akan diinformasikan oleh admin kami via WhatsApp sebelum kurir berangkat.</p>
           </Accordion>
         </div>
       </div>
 
-      <!-- Category 4: Booking -->
-      <div class="faq-category">
-        <h2 class="faq-category__title"><Icon name="phone" size={28} class="mr-2 inline" /> Booking</h2>
+      <!-- Kategori 4: Cara Booking & Proses -->
+      <div class="faq-group">
+        <h2 class="faq-category__title">04. Booking & Proses Laundry</h2>
         <div class="faq-list">
-          <Accordion question="Bagaimana cara booking?">
-            Gunakan fitur <a href="/booking">Booking Online</a> di website kami. Isi kuantitas, data diri, lalu klik tombol Konfirmasi. Form otomatis akan mengarahkan Anda ke WhatsApp kami beserta rincian pesanan yang rapi.
+          <Accordion question="Bagaimana cara memesan layanan laundry?">
+            <p>Paling praktis adalah menggunakan form <strong>Booking Online</strong> di website kami. Cukup isi jumlah layanan dan alamat, pesanan akan diteruskan ke WhatsApp kami secara otomatis dengan format yang rapi. Tentu saja, Anda juga boleh langsung menekan tombol Chat WhatsApp jika lebih suka memesan secara manual.</p>
           </Accordion>
-          <Accordion question="Apakah harus datang ke outlet?">
-            Tidak harus. Jika Anda memilih opsi Pickup & Delivery, Anda cukup bersantai di rumah. Namun, jika Anda lebih suka, Anda sangat dipersilakan untuk mengunjungi outlet modern kami.
+          <Accordion question="Berapa lama proses pengerjaan laundry?">
+            <p>Waktu pengerjaan sangat bergantung pada antrean saat itu dan pilihan paket layanan Anda. Sebagai referensi, layanan Self Service bisa selesai dalam 90 menit. Untuk Full Service kiloan, admin kami akan memberikan estimasi waktu selesai yang akurat saat mengonfirmasi pesanan Anda.</p>
           </Accordion>
-          <Accordion question="Apakah bisa booking melalui WhatsApp?">
-            Bisa. Jika Anda tidak ingin menggunakan form website, Anda dapat langsung menekan tombol "Chat WhatsApp" untuk mengobrol dan melakukan pemesanan langsung dengan tim admin kami.
+          <Accordion question="Apakah pakaian saya akan dicampur dengan pelanggan lain?">
+            <p><strong>Sama sekali tidak.</strong> Kami memegang teguh kebijakan privasi dan kebersihan dengan jaminan <strong>1 Mesin 1 Pelanggan</strong>. Pakaian Anda diproses secara independen, tidak akan pernah dicampur dengan cucian orang lain.</p>
           </Accordion>
         </div>
       </div>
@@ -99,58 +107,123 @@ import Icon from '../components/ui/Icon.astro';
   </section>
 
   <!-- CTA -->
-  <section class="section bg-neutral text-center">
-    <Container>
-      <h2 class="section-title">Sudah menemukan jawabannya?</h2>
-      <p class="section-subtitle mb-6">Pesan sekarang dan nikmati kepraktisannya.</p>
-      <Button variant="primary" size="lg" href="/booking">Booking Laundry</Button>
+  <section class="section-cta bleed-bg bg-neutral-50 py-16">
+    <Container size="md">
+      <div class="cta-inner text-center">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-4 leading-tight">Masih bingung memilih layanan?</h2>
+        <p class="text-lg text-neutral-600 mb-8 max-w-lg mx-auto">
+          Coba hitung dulu estimasi biaya laundry Anda sebelum melakukan pemesanan via WhatsApp. Transparan 100%.
+        </p>
+        <div class="flex justify-center w-full">
+          <Button variant="primary" size="lg" href="/pricing">Hitung Estimasi Harga</Button>
+        </div>
+      </div>
     </Container>
   </section>
 </Layout>
 
 <style>
-  /* Utilities */
-  .section { padding: var(--spacing-3xl) 0; }
-  .bg-neutral { background-color: var(--color-neutral-100); }
-  .bg-primary-light { background-color: var(--color-primary-50); }
+  /* Base Variables Mapping */
   .text-primary { color: var(--color-primary-600); }
+  .text-neutral-900 { color: var(--color-neutral-900); }
+  .text-neutral-600 { color: var(--color-neutral-600); }
   .text-center { text-align: center; }
-  .mb-6 { margin-bottom: var(--spacing-lg); }
-  .section-title { margin-bottom: 0.75rem; }
-  .section-subtitle { font-size: var(--font-size-lg); color: var(--color-neutral-500); }
-  a { color: var(--color-primary-600); text-decoration: underline; }
+  .mb-4 { margin-bottom: var(--spacing-4); }
+  .mb-8 { margin-bottom: var(--spacing-8); }
+  .mt-3 { margin-top: var(--spacing-3); }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .max-w-lg { max-width: 32rem; }
+  .text-lg { font-size: var(--font-size-lg); }
+  .text-3xl { font-size: var(--font-size-3xl); }
+  .font-bold { font-weight: var(--font-weight-bold); }
+  .leading-tight { line-height: 1.2; }
+  .flex { display: flex; }
+  .justify-center { justify-content: center; }
+  .w-full { width: 100%; }
+
+  .bg-primary-light { background-color: var(--color-primary-50); }
+  .bg-neutral-50 { background-color: var(--color-neutral-50); }
+  
+  .py-16 {
+    padding-top: var(--spacing-16);
+    padding-bottom: var(--spacing-16);
+  }
+
+  /* Bleed Background Hack */
+  .bleed-bg {
+    position: relative;
+  }
+  .bleed-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    background-color: inherit;
+    z-index: -1;
+  }
 
   /* Hero */
   .faq-hero {
-    padding: var(--spacing-3xl) 0 2.5rem;
-    text-align: center;
+    padding: 120px 0 var(--spacing-16);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-4);
   }
   .faq-hero__desc {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
     color: var(--color-neutral-600);
-    margin-top: var(--spacing-lg);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
   }
 
   /* Content */
   .faq-section {
-    padding: var(--spacing-2xl) 0 5rem;
+    padding: var(--spacing-16) 0 var(--spacing-24);
   }
 
-  .faq-category {
-    margin-bottom: var(--spacing-2xl);
+  .faq-group {
+    margin-bottom: var(--spacing-16);
   }
 
   .faq-category__title {
-    font-size: var(--font-size-2xl);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
     color: var(--color-neutral-900);
-    margin-bottom: var(--spacing-lg);
-    padding-bottom: 0.75rem;
+    margin-bottom: var(--spacing-6);
+    padding-bottom: var(--spacing-3);
     border-bottom: 2px solid var(--color-primary-100);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
   .faq-list {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-sm);
+  }
+
+  .bullet-list {
+    margin-top: var(--spacing-3);
+    padding-left: var(--spacing-5);
+    list-style-type: disc;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+  
+  /* Responsive */
+  @media (min-width: 768px) {
+    .faq-hero {
+      padding: 140px 0 var(--spacing-20);
+    }
   }
 </style>

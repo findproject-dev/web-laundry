@@ -9,74 +9,90 @@ const { question } = Astro.props;
 <details class="accordion">
   <summary class="accordion__summary">
     <span class="accordion__question">{question}</span>
-    <span class="accordion__icon">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    <span class="accordion__icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </span>
   </summary>
   <div class="accordion__content">
     <div class="accordion__inner">
-      <slot />
+      <div class="accordion__body">
+        <slot />
+      </div>
     </div>
   </div>
 </details>
 
 <style>
   .accordion {
-    border: 1px solid var(--color-neutral-200);
-    border-radius: var(--radius-xl);
-    background: var(--color-neutral-white);
+    border-bottom: 1px solid var(--color-neutral-200);
+    background: transparent;
     overflow: hidden;
-    transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
   }
 
   .accordion:hover {
-    border-color: var(--color-neutral-300);
-    box-shadow: var(--shadow-sm);
+    border-bottom-color: var(--color-primary-400);
   }
 
   details[open].accordion {
-    border-color: var(--color-primary-300);
-    box-shadow: var(--shadow-md);
+    border-bottom-color: var(--color-primary-500);
   }
 
   .accordion__summary {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-5) var(--spacing-6);
+    align-items: flex-start;
+    padding: var(--spacing-6) 0;
     cursor: pointer;
     list-style: none; /* Hide default arrow */
-    transition: background-color var(--transition-fast);
+    background-color: transparent;
+    transition: color var(--transition-fast);
+  }
+
+  .accordion__summary:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
   }
 
   .accordion__summary::-webkit-details-marker {
     display: none; /* Hide default arrow Safari */
   }
 
-  .accordion__summary:hover {
-    background-color: var(--color-neutral-50);
+  .accordion__summary:hover .accordion__question {
+    color: var(--color-primary-600);
   }
 
   .accordion__question {
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     color: var(--color-neutral-900);
     font-size: var(--font-size-lg);
+    padding-right: var(--spacing-6);
+    line-height: 1.5;
+    transition: color var(--transition-fast);
+  }
+
+  @media (min-width: 768px) {
+    .accordion__question {
+      font-size: var(--font-size-xl);
+    }
   }
 
   .accordion__icon {
-    color: var(--color-neutral-500);
-    transition: transform var(--transition-normal);
+    color: var(--color-neutral-900);
+    transition: transform var(--transition-normal), color var(--transition-fast);
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
   }
 
   details[open] .accordion__icon {
     transform: rotate(180deg);
+    color: var(--color-primary-600);
   }
 
   .accordion__content {
-    /* Basic toggle without JS. For smooth animation, grid is often used */
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows var(--transition-normal);
@@ -90,11 +106,17 @@ const { question } = Astro.props;
     overflow: hidden;
   }
 
-  /* Style the actual content area */
-  details[open] .accordion__inner {
-    padding: 0 var(--spacing-6) var(--spacing-6) var(--spacing-6);
+  .accordion__body {
+    padding: 0 0 var(--spacing-8) 0;
     color: var(--color-neutral-600);
-    line-height: 1.6;
+    line-height: 1.8;
     font-size: var(--font-size-base);
+  }
+  
+  @media (min-width: 768px) {
+    .accordion__body {
+      font-size: var(--font-size-lg);
+      padding-right: var(--spacing-12);
+    }
   }
 </style>

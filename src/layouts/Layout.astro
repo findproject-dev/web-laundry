@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
+import LiquidLoader from '../components/ui/LiquidLoader.astro';
 
 interface Props {
   title: string;
@@ -20,6 +21,7 @@ const { title } = Astro.props;
     <title>{title} | FindFresh Laundry</title>
   </head>
   <body>
+    <LiquidLoader />
     <Navbar />
     <main>
       <slot />

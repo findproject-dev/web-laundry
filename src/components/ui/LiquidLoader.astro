@@ -1,0 +1,284 @@
+---
+import { companyData } from '../../data/company';
+---
+
+<div id="liquid-loader" class="liquid-wrapper" aria-hidden="true">
+  <div class="liquid-layer">
+    <div class="wave-surface">
+      <!-- Wave 3 (Deepest back, slow) -->
+      <div class="wave-container wave-back2">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="var(--color-primary-300)" opacity="0.4" d="M0,160 Q180,100 360,160 T720,160 T1080,160 T1440,160 L1440,320 L0,320 Z"></path>
+        </svg>
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="var(--color-primary-300)" opacity="0.4" d="M0,160 Q180,100 360,160 T720,160 T1080,160 T1440,160 L1440,320 L0,320 Z"></path>
+        </svg>
+      </div>
+      <!-- Wave 2 (Middle, reversed, medium) -->
+      <div class="wave-container wave-back1">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="var(--color-primary-400)" opacity="0.6" d="M0,160 Q180,80 360,160 T720,160 T1080,160 T1440,160 L1440,320 L0,320 Z"></path>
+        </svg>
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="var(--color-primary-400)" opacity="0.6" d="M0,160 Q180,80 360,160 T720,160 T1080,160 T1440,160 L1440,320 L0,320 Z"></path>
+        </svg>
+      </div>
+      <!-- Wave 1 (Front, solid, fast) -->
+      <div class="wave-container wave-front">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="var(--color-primary-500)" d="M0,160 Q180,40 360,160 T720,160 T1080,160 T1440,160 L1440,320 L0,320 Z"></path>
+        </svg>
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="var(--color-primary-500)" d="M0,160 Q180,40 360,160 T720,160 T1080,160 T1440,160 L1440,320 L0,320 Z"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="water-fill"></div>
+  </div>
+  
+  <div class="loader-brand">
+    <span class="logo-text">{companyData.name}</span>
+  </div>
+</div>
+
+<style>
+  .liquid-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--color-neutral-white);
+  }
+
+  /* The main rising liquid body */
+  .liquid-layer {
+    position: absolute;
+    top: 100vh; /* Start exactly below the screen */
+    left: 0;
+    width: 100%;
+    height: 150vh; /* Extremely tall so the bottom never reveals the white background */
+    will-change: transform;
+  }
+
+  .water-fill {
+    width: 100%;
+    height: calc(100% - 15vh);
+    background: linear-gradient(180deg, var(--color-primary-500) 0%, var(--color-primary-700) 100%);
+    margin-top: -2px; /* overlap slightly to prevent 1px gap rendering issue */
+  }
+
+  .wave-surface {
+    position: relative;
+    width: 100%;
+    height: 20vh; /* Better proportion for sloshing */
+    min-height: 100px;
+    max-height: 200px;
+    transform-origin: bottom;
+  }
+
+  .wave-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200vw;
+    height: 100%;
+    display: flex;
+    will-change: transform;
+  }
+
+  .wave-container svg {
+    width: 100vw;
+    height: 100%;
+    display: block;
+  }
+
+  .wave-front {
+    animation: flowWave 3s linear infinite;
+  }
+  .wave-front svg {
+    animation: slosh1 3.2s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+  
+  .wave-back1 {
+    animation: flowWave 4.5s linear infinite reverse;
+  }
+  .wave-back1 svg {
+    animation: slosh2 4.1s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+
+  .wave-back2 {
+    animation: flowWave 6s linear infinite;
+  }
+  .wave-back2 svg {
+    animation: slosh3 5.3s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+
+  @keyframes flowWave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100vw); } /* Perfect seamless loop */
+  }
+
+  @keyframes slosh1 {
+    0%, 100% { transform: scaleY(0.8); }
+    50% { transform: scaleY(1.2); }
+  }
+  @keyframes slosh2 {
+    0%, 100% { transform: scaleY(1.1); }
+    50% { transform: scaleY(0.9); }
+  }
+  @keyframes slosh3 {
+    0%, 100% { transform: scaleY(0.95); }
+    50% { transform: scaleY(1.25); }
+  }
+
+  /* Brand Logo */
+  .loader-brand {
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(15px);
+    will-change: opacity, transform;
+  }
+
+  .logo-text {
+    font-family: var(--font-family-display);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-4xl);
+    color: var(--color-neutral-white);
+    letter-spacing: 0.05em;
+  }
+
+  @media (min-width: 768px) {
+    .logo-text {
+      font-size: 3.5rem;
+    }
+  }
+
+  /* 
+   * ANIMATION SEQUENCE 
+   */
+  .liquid-wrapper.is-animating .liquid-layer {
+    /* Using a single smooth curve without intermediate keyframes to prevent jagged acceleration */
+    animation: riseUp 4.2s cubic-bezier(0.3, 0.05, 0.2, 1) forwards;
+  }
+
+  .liquid-wrapper.is-animating .loader-brand {
+    animation: fadeLogo 2.5s ease-out 1.5s forwards; /* delayed start to match slower rise */
+  }
+
+  .liquid-wrapper.is-fading {
+    animation: fadeOutWrapper 1s ease-in-out forwards;
+  }
+
+  /* Rise from below screen to covering screen completely */
+  @keyframes riseUp {
+    0% {
+      transform: translateY(0); /* Exactly at bottom */
+    }
+    100% {
+      transform: translateY(-120vh); /* Top goes 20vh above screen, making screen 100% covered */
+    }
+  }
+
+  /* Fade in the logo */
+  @keyframes fadeLogo {
+    0% {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeOutWrapper {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+  }
+
+  /* Accessibility: Prefers reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .liquid-wrapper {
+      display: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  /* 
+   * This inline script runs IMMEDIATELY before the page renders.
+   * It checks if the user navigated from another page within the website.
+   * If they did (and they didn't just refresh), we hide the loader instantly
+   * so they don't have to watch the animation again on every navbar click.
+   */
+  (function() {
+    try {
+      const isInternal = document.referrer && document.referrer.includes(window.location.hostname);
+      const navEntry = performance.getEntriesByType("navigation")[0];
+      const isReload = navEntry && navEntry.type === "reload";
+
+      if (isInternal && !isReload) {
+        document.getElementById('liquid-loader').style.display = 'none';
+      } else {
+        document.body.style.overflow = 'hidden';
+      }
+    } catch (e) {
+      document.body.style.overflow = 'hidden';
+    }
+  })();
+</script>
+
+<script>
+  // Wait for the page to fully load before starting the animation
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('liquid-loader');
+    
+    // If the loader was hidden by our inline script above, abort!
+    if (!loader || loader.style.display === 'none') return;
+
+    // Check if user prefers reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    // If reduced motion, skip animation immediately
+    if (prefersReducedMotion) {
+      loader.style.display = 'none';
+      document.body.style.overflow = '';
+      return;
+    }
+
+    // Lock scrolling
+    document.body.style.overflow = 'hidden';
+
+    // Start sequence
+    // Use a small delay to ensure rendering is ready
+    requestAnimationFrame(() => {
+      loader.classList.add('is-animating');
+      
+      // After water rises and settles, start fading out the whole wrapper
+      // riseUp animation is 4.2s. Settling for 0.4s. Total 4.6s
+      setTimeout(() => {
+        loader.classList.add('is-fading');
+        
+        // Unlock scrolling shortly after fade begins
+        setTimeout(() => {
+          document.body.style.overflow = '';
+        }, 500);
+        
+      }, 4600); 
+    });
+  });
+</script>

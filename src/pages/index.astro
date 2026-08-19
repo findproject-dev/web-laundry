@@ -317,7 +317,7 @@ const selfServices = pricingList.filter(p => p.serviceId === 'self-service').sli
         <p class="cta-subtitle">Bebaskan dirimu dari tumpukan baju kotor hari ini juga.</p>
         <div class="cta-actions">
           <Button variant="secondary" size="lg" href={`https://wa.me/${companyData.whatsapp.number}`}>Booking Laundry</Button>
-          <Button variant="outline" size="lg" href="#pricing" class="bg-white">Lihat Harga</Button>
+          <Button variant="outline" size="lg" href="#pricing" class="btn-glass">Lihat Harga</Button>
         </div>
       </div>
     </Container>
@@ -388,8 +388,7 @@ const selfServices = pricingList.filter(p => p.serviceId === 'self-service').sli
   /* 2. Hero Section */
   .hero-full {
     position: relative;
-    margin-top: -72px; /* Pull behind navbar */
-    padding: 180px 0 140px; /* Offset for navbar */
+    padding: 200px 0 140px; /* Offset for navbar */
     display: flex;
     align-items: center;
     min-height: 100vh;
@@ -470,8 +469,8 @@ const selfServices = pricingList.filter(p => p.serviceId === 'self-service').sli
 
   @media (max-width: 639px) {
     .hero-full {
-      padding: 100px 0 120px;
-      min-height: 70vh;
+      padding: 120px 0;
+      min-height: 100vh;
     }
     .hero-full__overlay {
       background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.7) 100%);
